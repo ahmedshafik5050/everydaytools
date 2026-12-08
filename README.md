@@ -87,9 +87,9 @@ sitemap stay consistent with the build.
 
 ## Before launch
 
-- Replace `contact@example.com` in `src/data/tools.js` (`SITE.contactEmail`)
-  and in `src/data/pages.js` (the Contact page copy). Both are marked with
-  `TODO before launch`.
+- The published contact mailbox is `everydaytools.team@gmail.com`, set in
+  `src/data/tools.js` (`SITE.contactEmail`) and in the Contact page copy in
+  `src/data/pages.js`. If it changes, update both places.
 - The site URL defaults to `https://ahmedshafik5050.github.io/everydaytools`,
   which matches the deploy workflow. Build with `SITE_URL=https://... npm run
   build` if the site ever moves to a custom domain; canonical links, Open Graph

@@ -21,8 +21,9 @@ export const SITE = {
   // SITE_URL for a custom domain or a user site; canonical links, Open Graph
   // tags, robots.txt and sitemap.xml are all built from this value.
   url: process.env.SITE_URL || 'https://ahmedshafik5050.github.io/everydaytools',
-  // TODO before launch: replace with the address Ahmed wants on the Contact page.
-  contactEmail: 'contact@example.com',
+  // The published contact mailbox for the site. It must stay a real, monitored
+  // address: it is the only way a visitor can reach the site.
+  contactEmail: 'everydaytools.team@gmail.com',
   launchYear: 2026,
 };
 

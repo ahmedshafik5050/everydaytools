@@ -26,7 +26,7 @@ export function buildHead({
   jsonLd = [],
   robots = null,
 }) {
-  const socialImage = canonical(SITE.url, 'images/og-image.svg');
+  const socialImage = canonical(SITE.url, 'images/everydaytools-og-image-1200x630.png');
   const tags = [
     `<title>${escapeAttr(title)}</title>`,
     `<meta name="description" content="${escapeAttr(description)}">`,
@@ -38,6 +38,10 @@ export function buildHead({
     `<meta property="og:description" content="${escapeAttr(description)}">`,
     canonicalUrl ? `<meta property="og:url" content="${escapeAttr(canonicalUrl)}">` : '',
     `<meta property="og:image" content="${escapeAttr(socialImage)}">`,
+    `<meta property="og:image:type" content="image/png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${escapeAttr(`${SITE.name}: ${SITE.tagline}`)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escapeAttr(title)}">`,
     `<meta name="twitter:description" content="${escapeAttr(description)}">`,

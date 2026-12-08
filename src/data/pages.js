@@ -83,11 +83,8 @@ export const CONTACT = {
   blocks: [
     {
       heading: 'Email',
-      // TODO before launch: replace contact@example.com with the address Ahmed
-      // wants to publish, in src/data/tools.js (SITE.contactEmail). This
-      // placeholder is not a working mailbox.
       paragraphs: [
-        'Write to contact@example.com. This address is a placeholder that must be replaced with a working mailbox before the site is published.',
+        'Write to <a href="mailto:everydaytools.team@gmail.com">everydaytools.team@gmail.com</a>. It is the only contact address for the site, and it reaches the person who maintains the calculators.',
         'There is no contact form on this page. A form needs a server to receive it, and this site is deliberately built without one, so email is the honest option.',
       ],
     },
