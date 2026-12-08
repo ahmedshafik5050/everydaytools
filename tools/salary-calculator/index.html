@@ -15,38 +15,103 @@
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Salary Calculator: Gross to Net Pay Estimate</title>
-    <meta name="description" content="Estimate take-home pay from a gross salary with a flat tax rate and other deductions. See gross, estimated tax, deductions and net side by side.">
+    <title>Salary Calculator: Gross to Net Take-Home Pay</title>
+    <meta name="description" content="Estimate take-home pay from a gross figure with one flat tax rate and your own deductions. See tax, deductions and net pay side by side, with examples.">
     <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/salary-calculator/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Salary Calculator: Gross to Net Pay Estimate">
-    <meta property="og:description" content="Estimate take-home pay from a gross salary with a flat tax rate and other deductions. See gross, estimated tax, deductions and net side by side.">
+    <meta property="og:site_name" content="EverydayTools">
+    <meta property="og:title" content="Salary Calculator: Gross to Net Take-Home Pay">
+    <meta property="og:description" content="Estimate take-home pay from a gross figure with one flat tax rate and your own deductions. See tax, deductions and net pay side by side, with examples.">
     <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/salary-calculator/">
-    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta property="og:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Salary Calculator: Gross to Net Pay Estimate">
-    <meta name="twitter:description" content="Estimate take-home pay from a gross salary with a flat tax rate and other deductions. See gross, estimated tax, deductions and net side by side.">
+    <meta name="twitter:title" content="Salary Calculator: Gross to Net Take-Home Pay">
+    <meta name="twitter:description" content="Estimate take-home pay from a gross figure with one flat tax rate and your own deductions. See tax, deductions and net pay side by side, with examples.">
+    <meta name="twitter:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Salary Calculator",
   "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Calculator",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
   "url": "https://ahmedshafik5050.github.io/everydaytools/tools/salary-calculator/",
-  "description": "Estimate take-home pay from a gross salary with a flat tax rate and other deductions. See gross, estimated tax, deductions and net side by side.",
+  "description": "Estimate take-home pay from a gross figure with one flat tax rate and your own deductions. See tax, deductions and net pay side by side, with examples.",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "name": "EverydayTools",
     "url": "https://ahmedshafik5050.github.io/everydaytools/"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will this match my payslip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if your payslip really uses one flat rate. Most do not: bands, personal allowances, social insurance ceilings and pre-tax pension contributions all change the arithmetic. Put the effective rate from a recent payslip into the tax field and the estimate will track the real figure closely, but treat it as a planning number rather than a prediction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out my effective tax rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide total tax by gross pay for the same period and multiply by 100. If a month shows 1,100 of tax on 5,000 gross, the effective rate is 22%, which is the number to enter here. Using the top band rate instead of the effective rate overstates the tax and understates take-home pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the tool not convert an hourly rate into a monthly salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the answer depends on hours per week, weeks per year, unpaid breaks and overtime, and every one of those is a guess. Multiply the hourly rate by the hours you actually work in the period instead: 18 an hour for 40 hours is 720 a week, which is the figure to enter with the period set to Weekly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if deductions add up to more than gross pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculation stops and asks you to check the inputs. A negative net figure almost always means a period mismatch, such as a monthly salary with an annual deduction, or a stray extra digit. The tool refuses to display a number that would be misleading rather than simply wrong."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are pension contributions taken out before or after tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In many countries pension contributions are taken before tax, which reduces taxable pay and therefore the tax itself. This calculator treats every deduction as coming out after tax, so the simplest accurate approach is to enter the effective rate that already reflects the relief, then list the pension amount in deductions once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the currency choice convert anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It changes the symbol and the number formatting only. No exchange rate is applied, so 4,000 means 4,000 of whichever currency you select. If you are comparing a salary abroad, convert it yourself at the rate you would actually get and enter that figure."
+      }
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -118,7 +183,7 @@
         <div class="tool-layout">
           <div class="stack stack--loose">
             <section class="calculator" aria-labelledby="calculator-heading">
-          <h2 class="calculator__title" id="calculator-heading">Salary Calculator</h2>
+          <h2 class="calculator__title" id="calculator-heading">Estimate take-home pay</h2>
           <form data-tool="salary" novalidate>
             <div class="calculator__fields">
           <div class="field-group">
@@ -169,18 +234,18 @@
 
             <section class="prose" aria-labelledby="about-tool-heading">
               <h2 id="about-tool-heading">How the salary calculator works</h2>
-              <p>Gross pay is what an employer agrees to pay. Net pay is what lands in your account after tax and everything else is taken out. This calculator bridges the two with the simplest honest model: one flat percentage for tax, plus a single figure for the other deductions you know about, subtracted from the gross amount.</p>
-            <p>A flat rate is a deliberate simplification. Real income tax usually works in bands, so the rate on your last unit of income differs from the rate on your first, and many places add social insurance, local tax or pension contributions with their own ceilings. No national rule set is built in here, and the page will not pretend otherwise. If you know the effective total rate from a payslip, enter that as the tax rate and the estimate gets close to the real thing.</p>
-            <p>The pay period and currency fields only label the numbers. A monthly salary stays monthly, an hourly rate stays hourly, and nothing is annualised behind your back, because a wrong conversion is worse than no conversion. Use the result as a planning figure, then confirm against a payslip or a qualified adviser before making a decision that depends on it.</p>
+              <p>Gross pay is the number in a contract. Net pay is the number that reaches a bank account, after tax and every other deduction. This tool bridges the two with the simplest model that is still honest: one flat percentage for tax, plus a single figure for the deductions you already know about, both taken from the gross amount for the same pay period.</p>
+            <p>A flat rate is a deliberate simplification, and the page will not pretend otherwise. Real income tax usually runs in bands, so the rate on the last slice of income differs from the rate on the first, and social insurance often has its own ceiling. No country rule set is built in. If you know the effective rate from a payslip, meaning total tax divided by gross, enter that and the estimate lands close to reality.</p>
+            <p>The pay period and currency fields only change the labels. A monthly figure stays monthly and an hourly rate stays hourly, because converting between them needs an assumption about hours and weeks that this page refuses to invent. Treat the result as a planning figure, then check it against a payslip before committing to rent, a loan or a savings plan.</p>
             </section>
 
             <section class="prose" aria-labelledby="how-to-heading">
               <h2 id="how-to-heading">How to use it</h2>
               <ol class="steps">
-                <li><strong>Enter gross pay.</strong> Type the amount before deductions for the period you are thinking about, such as a monthly salary or an hourly rate.</li>
-            <li><strong>Add a tax rate.</strong> Use the effective rate you expect, or leave it at 0 to see pay with deductions only. Anything from 0 to 100 is accepted.</li>
-            <li><strong>Add other deductions.</strong> Enter the total of the fixed amounts taken out each period, such as pension, insurance or a loan repayment.</li>
-            <li><strong>Choose period and currency.</strong> These set the label and symbol on every figure. Then press Calculate net pay and copy the result if you need it.</li>
+                <li><strong>Enter gross pay for one period.</strong> Type the amount before deductions for a single period: one month, one week, one hour or one year. Do not mix, such as a monthly salary with a yearly deduction.</li>
+            <li><strong>Set the tax rate you expect.</strong> Use the effective rate from a payslip if you have one, or an estimate. Leave it at 0 to see the effect of deductions alone. The field accepts anything from 0 to 100.</li>
+            <li><strong>Add the other deductions.</strong> Total the fixed amounts taken out each period: pension, medical insurance, union subscription, a repayment. Leave it empty or at 0 when there are none.</li>
+            <li><strong>Pick the period and currency, then calculate.</strong> These two fields label the result and add the currency symbol. Press Calculate net pay to see gross, tax, deductions and net together.</li>
               </ol>
             </section>
 
@@ -190,37 +255,86 @@
             <code class="formula">tax = gross salary × tax rate ÷ 100</code>
             <p><strong>Net pay</strong></p>
             <code class="formula">net = gross salary − tax − other deductions</code>
+            <p><strong>Effective rate check</strong></p>
+            <code class="formula">effective rate = tax paid ÷ gross salary × 100</code>
+              <h3 id="formula-variables-heading">What each part means</h3>
+              <dl class="var-list" aria-labelledby="formula-variables-heading">
+              <div class="var-list__row">
+                <dt class="var-list__term">gross salary</dt>
+                <dd class="var-list__desc">pay for one period, before anything is taken out</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">tax rate</dt>
+                <dd class="var-list__desc">a single percentage applied to the whole gross figure, not a banded schedule</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">other deductions</dt>
+                <dd class="var-list__desc">the total of the fixed amounts removed each period, in the same currency and period as the gross figure</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">net pay</dt>
+                <dd class="var-list__desc">what is left, and what a budget should be built on</dd>
+              </div>
+              </dl>
             </section>
 
-            <section aria-labelledby="example-heading">
-              <h2 id="example-heading" class="section__title">Worked example</h2>
-              <div class="example" style="margin-top: var(--space-3);">
-                <p>A monthly gross salary of 1000 with a 10% tax rate and 50 of other deductions.</p>
-            <p>Tax is 10% of 1000, which is 100.</p>
-            <p>Net pay is 1000 − 100 − 50 = 850 for the month.</p>
+            <section class="prose" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Worked examples</h2>
+              <div class="example">
+                <h3 class="example__title">A monthly salary with tax and a pension</h3>
+                <p>Gross 1,000 a month, tax at 10%, deductions of 50.</p>
+                <p>Tax is 100, so the net figure is 1,000 − 100 − 50 = 850 for the month.</p>
+                <p>Over a year that is 10,200 in hand against 12,000 gross, which is an effective total deduction of 15%.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">Two different routes to the same net</h3>
+                <p>Person A earns 4,000 with a 25% tax rate and no deductions: tax 1,000, net 3,000.</p>
+                <p>Person B earns the same 4,000 with a 15% tax rate and 400 of deductions: tax 600, net 3,000.</p>
+                <p>The take-home pay is identical, which is the point of entering deductions separately: a high tax rate and a large deduction can cost exactly the same, and the payslip alone will not show you that.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">The case that surprises people: what a raise is really worth</h3>
+                <p>A 4,000 salary rises 5% to 4,200, an extra 200 gross a month.</p>
+                <p>At a 20% tax rate the extra tax is 40, so the raise is worth 160 in hand, not 200.</p>
+                <p>The net pay moves from 3,200 to 3,360. Any raise is worth its gross amount minus the rate you actually pay, which is why a promised percentage is smaller than it sounds once tax is taken out.</p>
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+            <section class="prose" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
               <div class="faq" style="margin-top: var(--space-3);">
                 <div class="faq__item">
-              <h3 class="faq__q">Does this calculate real income tax?</h3>
-              <p class="faq__a">No. It applies one flat percentage that you supply. Real tax systems use bands, allowances and separate social contributions, so treat the output as an estimate and check it against a payslip or a tax professional.</p>
+              <h3 class="faq__q">Will this match my payslip?</h3>
+              <p class="faq__a">Only if your payslip really uses one flat rate. Most do not: bands, personal allowances, social insurance ceilings and pre-tax pension contributions all change the arithmetic. Put the effective rate from a recent payslip into the tax field and the estimate will track the real figure closely, but treat it as a planning number rather than a prediction.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Why does the period field not convert anything?</h3>
-              <p class="faq__a">Converting hourly to monthly needs an assumption about hours worked, and yearly figures need a month count. Rather than invent those numbers, the tool labels the figures with the period you pick and leaves conversions to you.</p>
+              <h3 class="faq__q">How do I work out my effective tax rate?</h3>
+              <p class="faq__a">Divide total tax by gross pay for the same period and multiply by 100. If a month shows 1,100 of tax on 5,000 gross, the effective rate is 22%, which is the number to enter here. Using the top band rate instead of the effective rate overstates the tax and understates take-home pay.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">What if deductions exceed the salary?</h3>
-              <p class="faq__a">The calculation stops with a message instead of showing a negative net figure, because a net below zero almost always means a typo in one of the inputs.</p>
+              <h3 class="faq__q">Why does the tool not convert an hourly rate into a monthly salary?</h3>
+              <p class="faq__a">Because the answer depends on hours per week, weeks per year, unpaid breaks and overtime, and every one of those is a guess. Multiply the hourly rate by the hours you actually work in the period instead: 18 an hour for 40 hours is 720 a week, which is the figure to enter with the period set to Weekly.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Are exchange rates applied to the currency?</h3>
-              <p class="faq__a">No. The currency choice only changes the symbol and number format. Amounts are never converted.</p>
+              <h3 class="faq__q">What happens if deductions add up to more than gross pay?</h3>
+              <p class="faq__a">The calculation stops and asks you to check the inputs. A negative net figure almost always means a period mismatch, such as a monthly salary with an annual deduction, or a stray extra digit. The tool refuses to display a number that would be misleading rather than simply wrong.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Are pension contributions taken out before or after tax?</h3>
+              <p class="faq__a">In many countries pension contributions are taken before tax, which reduces taxable pay and therefore the tax itself. This calculator treats every deduction as coming out after tax, so the simplest accurate approach is to enter the effective rate that already reflects the relief, then list the pension amount in deductions once.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Does the currency choice convert anything?</h3>
+              <p class="faq__a">No. It changes the symbol and the number formatting only. No exchange rate is applied, so 4,000 means 4,000 of whichever currency you select. If you are comparing a salary abroad, convert it yourself at the rate you would actually get and enter that figure.</p>
             </div>
               </div>
+            </section>
+
+            <section class="prose" aria-labelledby="see-also-heading">
+              <h2 id="see-also-heading">Other tools for the same sums</h2>
+              <p>Once you know the monthly net figure, <a href="/everydaytools/tools/loan-calculator/">the loan calculator</a> shows what a monthly repayment would do to the rest of the budget.</p>
+              <p>To check a rise, a bonus or a tax rate on its own, <a href="/everydaytools/tools/percentage-calculator/">the percentage calculator</a> takes the rate and the base and gives the money.</p>
+              <p>The other six tools are on <a href="/everydaytools/">the EverydayTools home page</a>, from tips to word counts.</p>
             </section>
           </div>
 

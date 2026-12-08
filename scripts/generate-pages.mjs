@@ -20,6 +20,7 @@ import { renderNotFoundPage } from '../src/pages/not-found.js';
 import {
   breadcrumbSchema,
   buildHead,
+  faqSchema,
   organizationSchema,
   webApplicationSchema,
   websiteSchema,
@@ -64,7 +65,7 @@ pages.push({
       title: HOME.title,
       description: HOME.metaDescription,
       canonicalUrl: canonical(SITE.url, '/'),
-      jsonLd: [websiteSchema(SITE), organizationSchema(SITE)],
+      jsonLd: [websiteSchema(SITE), organizationSchema(SITE), faqSchema(HOME.faq.items)],
     }),
     body: renderHomePage(),
     scripts: scriptTags(['main.js']),
@@ -84,6 +85,7 @@ for (const tool of TOOLS) {
         canonicalUrl: pageUrl,
         jsonLd: [
           webApplicationSchema({ site: SITE, tool, pageUrl }),
+          faqSchema(tool.faqs),
           breadcrumbSchema({
             site: SITE,
             items: [
@@ -109,6 +111,15 @@ for (const infoPage of [ABOUT, CONTACT, PRIVACY, TERMS, DISCLAIMER]) {
         title: `${infoPage.title} | ${SITE.name}`,
         description: infoPage.metaDescription,
         canonicalUrl: canonical(SITE.url, `${infoPage.path}/`),
+        jsonLd: [
+          breadcrumbSchema({
+            site: SITE,
+            items: [
+              { name: 'Home', url: canonical(SITE.url, '/') },
+              { name: infoPage.title, url: canonical(SITE.url, `${infoPage.path}/`) },
+            ],
+          }),
+        ],
       }),
       body: renderStaticPage(infoPage),
       scripts: scriptTags(['main.js']),
@@ -123,7 +134,9 @@ pages.push({
     head: buildHead({
       title: `Page not found | ${SITE.name}`,
       description: NOT_FOUND.metaDescription,
-      canonicalUrl: canonical(SITE.url, '404.html'),
+      // A missing page should never be indexed and has no canonical URL of its
+      // own; GitHub Pages serves this file for any unknown path.
+      robots: 'noindex, follow',
     }),
     body: renderNotFoundPage(),
     scripts: scriptTags(['main.js']),

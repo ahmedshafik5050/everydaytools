@@ -10,6 +10,8 @@
     "build": "npm run generate && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "check:content": "node scripts/check-content.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
     "test:watch": "vitest"
   },
   "devDependencies": {

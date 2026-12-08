@@ -58,7 +58,7 @@ function renderCalculator(tool) {
   const single = tool.fields.length === 1 ? ' calculator__fields--single' : '';
 
   return `<section class="calculator" aria-labelledby="calculator-heading">
-          <h2 class="calculator__title" id="calculator-heading">${tool.name}</h2>
+          <h2 class="calculator__title" id="calculator-heading">${tool.calculatorHeading}</h2>
           <form data-tool="${tool.id}" novalidate>
             <div class="calculator__fields${single}">
           ${fields}
@@ -84,6 +84,23 @@ function renderCalculator(tool) {
         </section>`;
 }
 
+function renderSeeAlso(tool) {
+  if (!tool.seeAlso || tool.seeAlso.length === 0) return '';
+
+  const parts = tool.seeAlso.map((item) => {
+    const target =
+      item.slug === 'home'
+        ? { url: href('/'), label: item.link }
+        : { url: href(`tools/${TOOL_BY_SLUG[item.slug].slug}/`), label: item.link };
+    return `${item.before}<a href="${target.url}">${target.label}</a>${item.after}`;
+  });
+
+  return `<section class="prose" aria-labelledby="see-also-heading">
+              <h2 id="see-also-heading">Other tools for the same sums</h2>
+              ${parts.map((part) => `<p>${part}</p>`).join('\n              ')}
+            </section>`;
+}
+
 export function renderToolPage(tool) {
   const explanation = tool.explanation.map((paragraph) => `<p>${paragraph}</p>`).join('\n            ');
 
@@ -98,7 +115,24 @@ export function renderToolPage(tool) {
     )
     .join('\n            ');
 
-  const example = tool.example.lines.map((line) => `<p>${line}</p>`).join('\n            ');
+  const variables = tool.variables
+    .map(
+      (variable) =>
+        `<div class="var-list__row">
+                <dt class="var-list__term">${variable.symbol}</dt>
+                <dd class="var-list__desc">${variable.meaning}</dd>
+              </div>`,
+    )
+    .join('\n              ');
+
+  const examples = tool.examples
+    .map(
+      (example) => `<div class="example">
+                <h3 class="example__title">${example.title}</h3>
+                ${example.lines.map((line) => `<p>${line}</p>`).join('\n                ')}
+              </div>`,
+    )
+    .join('\n            ');
 
   const faqs = tool.faqs
     .map(
@@ -151,21 +185,25 @@ export function renderToolPage(tool) {
             <section class="prose" aria-labelledby="formula-heading">
               <h2 id="formula-heading">The formula</h2>
               ${formulas}
+              <h3 id="formula-variables-heading">What each part means</h3>
+              <dl class="var-list" aria-labelledby="formula-variables-heading">
+              ${variables}
+              </dl>
             </section>
 
-            <section aria-labelledby="example-heading">
-              <h2 id="example-heading" class="section__title">${tool.example.title}</h2>
-              <div class="example" style="margin-top: var(--space-3);">
-                ${example}
-              </div>
+            <section class="prose" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Worked examples</h2>
+              ${examples}
             </section>
 
-            <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+            <section class="prose" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
               <div class="faq" style="margin-top: var(--space-3);">
                 ${faqs}
               </div>
             </section>
+
+            ${renderSeeAlso(tool)}
           </div>
 
           <aside class="stack">

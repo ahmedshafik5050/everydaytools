@@ -16,37 +16,102 @@
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <title>Age Calculator: Exact Age in Years, Months and Days</title>
-    <meta name="description" content="Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.">
+    <meta name="description" content="Find the exact age between two dates in years, months and days, plus the total days lived. Month-end and 29 February birthdays are counted properly.">
     <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/age-calculator/">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EverydayTools">
     <meta property="og:title" content="Age Calculator: Exact Age in Years, Months and Days">
-    <meta property="og:description" content="Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.">
+    <meta property="og:description" content="Find the exact age between two dates in years, months and days, plus the total days lived. Month-end and 29 February birthdays are counted properly.">
     <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/age-calculator/">
-    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta property="og:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Age Calculator: Exact Age in Years, Months and Days">
-    <meta name="twitter:description" content="Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.">
+    <meta name="twitter:description" content="Find the exact age between two dates in years, months and days, plus the total days lived. Month-end and 29 February birthdays are counted properly.">
+    <meta name="twitter:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Age Calculator",
   "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Calculator",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
   "url": "https://ahmedshafik5050.github.io/everydaytools/tools/age-calculator/",
-  "description": "Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.",
+  "description": "Find the exact age between two dates in years, months and days, plus the total days lived. Month-end and 29 February birthdays are counted properly.",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "name": "EverydayTools",
     "url": "https://ahmedshafik5050.github.io/everydaytools/"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does my age show 0 months and 28 days instead of 1 month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a month is counted from the birth day number, not from an average length. Born on 31 January, you have not completed a month by 28 February in a 28-day February: the day number you would need, 31, does not exist that month. The calculator reports the days actually lived, 28, instead of inventing a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a 29 February birthday treated in a normal year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The age turns over on 1 March. A person born on 29 February 2000 is 24 years, 11 months and 30 days old on 28 February 2025, and exactly 25 on 1 March 2025. Some countries legally treat 28 February as the birthday, so check the rule where the age is being used."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which date is used when I leave the second field empty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Today, read from your own device at the moment you press Calculate. Nothing is frozen in advance, so if you leave the page open past midnight and press the button again, the age moves on by a day. Fill in a date instead when you need the same answer twice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I measure backwards, from a birth date to a past date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with this form. A target date earlier than the date of birth is rejected, because the result would be a negative age. If you need the gap between two past dates, enter the earlier one as the date of birth: the years, months and days are the same either way round."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the total days figure not years × 365?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because leap days add up. Twenty-five years contains six or seven 29 February dates depending on where the span starts, which is why 25 years comes to 9,132 days rather than 9,125. Dividing total days by 365 is the reason age calculators and spreadsheets drift apart over a lifetime."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does daylight saving or travel change the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both dates are read as plain calendar dates in your own timezone and compared part by part, so a clock change, a flight or a timezone setting cannot add or remove a day. Only the date you type matters, which is also why the answer is stable when you reopen the page later."
+      }
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -118,7 +183,7 @@
         <div class="tool-layout">
           <div class="stack stack--loose">
             <section class="calculator" aria-labelledby="calculator-heading">
-          <h2 class="calculator__title" id="calculator-heading">Age Calculator</h2>
+          <h2 class="calculator__title" id="calculator-heading">Measure an age between two dates</h2>
           <form data-tool="age" novalidate>
             <div class="calculator__fields">
           <div class="field-group">
@@ -154,58 +219,107 @@
 
             <section class="prose" aria-labelledby="about-tool-heading">
               <h2 id="about-tool-heading">How the age calculator works</h2>
-              <p>A calendar age is not a single division. People count age in whole years, then the leftover months, then the leftover days, and the leftovers depend on how long the months in between happen to be. This calculator does that comparison properly: it compares the year, month and day of both dates and borrows days from the previous month when the day number of the target date is smaller than the day of birth.</p>
-            <p>That borrowing is what keeps February birthdays sensible. Someone born on 31 January reaching 28 February has not yet completed a full month, so the answer reads 0 months and 28 days rather than a rounded month. Leap days are handled the same way, including people born on 29 February, who get their exact count rather than a guess.</p>
-            <p>The total days figure comes from the calendar dates themselves, not from subtracting clock timestamps, so daylight saving changes cannot shift the answer by a day. Use it for forms, visa and school cut-off checks, anniversary planning, or any place that asks how old someone is on a specific date rather than today.</p>
+              <p>An age in years, months and days is a comparison of calendar parts, not a division. The tool takes the year, month and day of both dates, subtracts them one at a time, and borrows days from the month before the target date whenever the target day number is smaller than the day of birth. That borrowing is the whole trick, and it is why the answer matches what a form, a school or a passport office expects.</p>
+            <p>Borrowing keeps month-end birthdays honest. Someone born on 31 January measured on 28 February has not yet finished a full month, so the answer reads 0 months and 28 days rather than a rounded month. Leap days behave the same way: a person born on 29 February does not complete a year until 1 March in a year without a leap day, and the calculator says so instead of guessing.</p>
+            <p>The total days figure counts calendar dates rather than subtracting clock timestamps, so a daylight saving change in between cannot shift the count by a day. Use it for forms that ask for an age at a given date, visa and school cut-off rules, anniversary planning, or a countdown to a birthday that has not happened yet.</p>
             </section>
 
             <section class="prose" aria-labelledby="how-to-heading">
               <h2 id="how-to-heading">How to use it</h2>
               <ol class="steps">
-                <li><strong>Pick the date of birth.</strong> Use the date field, which accepts a typed date or the browser picker. Impossible dates such as 30 February are rejected.</li>
-            <li><strong>Choose the date to measure to.</strong> Leave it empty for today, or set a future date to see an age at a deadline, exam date or event.</li>
-            <li><strong>Press Calculate age.</strong> The panel shows years, months and days, the total days lived, and the total whole months.</li>
-            <li><strong>Read the result carefully.</strong> Years, months and days are all whole numbers that add up to the gap between the two dates. The total days figure is the plain day count.</li>
+                <li><strong>Pick the date of birth.</strong> Type the date or use the browser picker. Impossible dates such as 30 February are rejected rather than quietly rolled into March.</li>
+            <li><strong>Choose the date to measure to.</strong> Leave the second field empty to use today, or set a date in the future to see an age at a deadline, an exam or an event.</li>
+            <li><strong>Press Calculate age.</strong> The panel shows years, months and days, the total days lived and the total whole months, all from the same pair of dates.</li>
+            <li><strong>Check the parts add up.</strong> Years, months and days are whole numbers that together span the gap between the two dates. The total days figure is a separate, plain day count and will not match years × 365.</li>
               </ol>
             </section>
 
             <section class="prose" aria-labelledby="formula-heading">
               <h2 id="formula-heading">The formula</h2>
               <p><strong>Calendar age</strong></p>
-            <code class="formula">years = target.year - birth.year, then adjust months and days, borrowing from the previous month when the day of the month is smaller</code>
+            <code class="formula">years = target year − birth year, then adjust months and days, borrowing days from the previous month when the target day number is smaller</code>
             <p><strong>Total days lived</strong></p>
-            <code class="formula">days between the two local calendar dates</code>
+            <code class="formula">the number of calendar days between the two dates, counting the birth date as day zero</code>
+            <p><strong>Total months</strong></p>
+            <code class="formula">total months = years × 12 + months</code>
+              <h3 id="formula-variables-heading">What each part means</h3>
+              <dl class="var-list" aria-labelledby="formula-variables-heading">
+              <div class="var-list__row">
+                <dt class="var-list__term">birth date</dt>
+                <dd class="var-list__desc">the earlier of the two dates, and the one the count starts from</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">target date</dt>
+                <dd class="var-list__desc">the date the age is measured at, which can be today, a past date or a future one</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">years, months, days</dt>
+                <dd class="var-list__desc">whole calendar units, with days borrowed from the previous month so the three parts never go negative</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">total days</dt>
+                <dd class="var-list__desc">every day between the two dates, leap days included, with no rounding by month length</dd>
+              </div>
+              </dl>
             </section>
 
-            <section aria-labelledby="example-heading">
-              <h2 id="example-heading" class="section__title">Worked example</h2>
-              <div class="example" style="margin-top: var(--space-3);">
+            <section class="prose" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Worked examples</h2>
+              <div class="example">
+                <h3 class="example__title">A round birthday</h3>
                 <p>Born on 1 January 2000, measured on 1 January 2025.</p>
-            <p>The years match exactly, so the age is 25 years, 0 months and 0 days.</p>
-            <p>The day count between those two dates is 9132 days, including the leap days of 2000, 2004, 2008, 2012, 2016, 2020 and 2024.</p>
+                <p>The year, month and day all match, so the age is exactly 25 years, 0 months and 0 days.</p>
+                <p>The day count is 9,132 days, which includes the leap days of 2000, 2004, 2008, 2012, 2016, 2020 and 2024.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">A month-end birthday, one day short</h3>
+                <p>Born on 31 March 1995, measured on 28 February 2026.</p>
+                <p>The day numbers cannot be subtracted, so the count borrows from January, which has 31 days: 28 + 31 − 31 = 28 days. Months then run out too, so a year is borrowed as well.</p>
+                <p>The answer is 30 years, 10 months and 28 days, and 11,292 days in total. Anyone reading that as a flat 31 years would be a month and a bit out.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">Born on 29 February</h3>
+                <p>Born on 29 February 2000, measured on 28 February 2025, which is not a leap year.</p>
+                <p>The birth day of 29 does not exist in February 2025, so the full year is not complete: the age reads 24 years, 11 months and 30 days.</p>
+                <p>Measure one day later, on 1 March 2025, and the answer is 25 years, 0 months and 0 days. That one day is the difference between being 24 and being 25 in any system that counts calendar years.</p>
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+            <section class="prose" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
               <div class="faq" style="margin-top: var(--space-3);">
                 <div class="faq__item">
-              <h3 class="faq__q">What happens for a 29 February birthday?</h3>
-              <p class="faq__a">The count is exact rather than rounded to 28 February. Someone born on 29 February 2000 measured on 28 February 2025 is 24 years, 11 months and 30 days, because the full year is only complete on 1 March in a non-leap year.</p>
+              <h3 class="faq__q">Why does my age show 0 months and 28 days instead of 1 month?</h3>
+              <p class="faq__a">Because a month is counted from the birth day number, not from an average length. Born on 31 January, you have not completed a month by 28 February in a 28-day February: the day number you would need, 31, does not exist that month. The calculator reports the days actually lived, 28, instead of inventing a month.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Why not just divide total days by 365?</h3>
-              <p class="faq__a">Because a year is 365 or 366 days and months run from 28 to 31 days, so a division drifts by weeks over a lifetime. Comparing calendar components is the only way to get the years, months and days a form expects.</p>
+              <h3 class="faq__q">How is a 29 February birthday treated in a normal year?</h3>
+              <p class="faq__a">The age turns over on 1 March. A person born on 29 February 2000 is 24 years, 11 months and 30 days old on 28 February 2025, and exactly 25 on 1 March 2025. Some countries legally treat 28 February as the birthday, so check the rule where the age is being used.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Which timezone is used?</h3>
-              <p class="faq__a">The dates you type are read as plain calendar dates in your own timezone. Nothing is converted to UTC, so the answer does not change when clocks move.</p>
+              <h3 class="faq__q">Which date is used when I leave the second field empty?</h3>
+              <p class="faq__a">Today, read from your own device at the moment you press Calculate. Nothing is frozen in advance, so if you leave the page open past midnight and press the button again, the age moves on by a day. Fill in a date instead when you need the same answer twice.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Can I calculate an age in the future?</h3>
-              <p class="faq__a">Yes. Set the target date ahead of today to see an age at that date, which is useful for deadlines, cut-off rules and event planning. A target date before the date of birth is rejected.</p>
+              <h3 class="faq__q">Can I measure backwards, from a birth date to a past date?</h3>
+              <p class="faq__a">Not with this form. A target date earlier than the date of birth is rejected, because the result would be a negative age. If you need the gap between two past dates, enter the earlier one as the date of birth: the years, months and days are the same either way round.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Why is the total days figure not years × 365?</h3>
+              <p class="faq__a">Because leap days add up. Twenty-five years contains six or seven 29 February dates depending on where the span starts, which is why 25 years comes to 9,132 days rather than 9,125. Dividing total days by 365 is the reason age calculators and spreadsheets drift apart over a lifetime.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Does daylight saving or travel change the result?</h3>
+              <p class="faq__a">No. Both dates are read as plain calendar dates in your own timezone and compared part by part, so a clock change, a flight or a timezone setting cannot add or remove a day. Only the date you type matters, which is also why the answer is stable when you reopen the page later.</p>
             </div>
               </div>
+            </section>
+
+            <section class="prose" aria-labelledby="see-also-heading">
+              <h2 id="see-also-heading">Other tools for the same sums</h2>
+              <p>Ages matter in payroll and pension rules, and <a href="/everydaytools/tools/salary-calculator/">the salary calculator</a> estimates take-home pay once you know the numbers a contract quotes.</p>
+              <p>If you are turning the day count into a share of a lifetime, <a href="/everydaytools/tools/percentage-calculator/">the percentage calculator</a> works out what part of the total a given number of days is.</p>
+              <p>Every other tool, including the date-driven ones, is on <a href="/everydaytools/">the EverydayTools home page</a>, each with a short description of the question it settles.</p>
             </section>
           </div>
 

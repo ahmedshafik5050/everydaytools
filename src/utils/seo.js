@@ -2,7 +2,8 @@
  * Head markup shared by every generated page: title, description, canonical,
  * Open Graph, Twitter card and JSON-LD.
  */
-import { href } from '../data/site-paths.js';
+import { SITE } from '../data/tools.js';
+import { canonical } from '../data/site-paths.js';
 
 function escapeAttr(value) {
   return String(value)
@@ -17,63 +18,93 @@ export function jsonLdScript(data) {
   return `<script type="application/ld+json">\n${json}\n</script>`;
 }
 
-export function buildHead({ title, description, canonicalUrl, ogType = 'website', jsonLd = [] }) {
+export function buildHead({
+  title,
+  description,
+  canonicalUrl = null,
+  ogType = 'website',
+  jsonLd = [],
+  robots = null,
+}) {
+  const socialImage = canonical(SITE.url, 'images/og-image.svg');
   const tags = [
     `<title>${escapeAttr(title)}</title>`,
     `<meta name="description" content="${escapeAttr(description)}">`,
-    `<link rel="canonical" href="${escapeAttr(canonicalUrl)}">`,
+    robots ? `<meta name="robots" content="${escapeAttr(robots)}">` : '',
+    canonicalUrl ? `<link rel="canonical" href="${escapeAttr(canonicalUrl)}">` : '',
     `<meta property="og:type" content="${escapeAttr(ogType)}">`,
+    `<meta property="og:site_name" content="${escapeAttr(SITE.name)}">`,
     `<meta property="og:title" content="${escapeAttr(title)}">`,
     `<meta property="og:description" content="${escapeAttr(description)}">`,
-    `<meta property="og:url" content="${escapeAttr(canonicalUrl)}">`,
-    `<meta property="og:image" content="${escapeAttr(href('images/og-image.svg'))}">`,
+    canonicalUrl ? `<meta property="og:url" content="${escapeAttr(canonicalUrl)}">` : '',
+    `<meta property="og:image" content="${escapeAttr(socialImage)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escapeAttr(title)}">`,
     `<meta name="twitter:description" content="${escapeAttr(description)}">`,
-  ];
+    `<meta name="twitter:image" content="${escapeAttr(socialImage)}">`,
+  ].filter(Boolean);
 
   const scripts = jsonLd.map((entry) => jsonLdScript(entry));
   return [...tags, ...scripts].join('\n    ');
 }
 
-export function websiteSchema(site) {
+const siteRoot = () => `${SITE.url.replace(/\/+$/, '')}/`;
+
+export function websiteSchema(site = SITE) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: site.name,
-    url: site.url.replace(/\/+$/, '') + '/',
+    url: siteRoot(),
     description: site.description,
     inLanguage: 'en',
+    publisher: { '@type': 'Organization', name: site.name, url: siteRoot() },
   };
 }
 
-export function organizationSchema(site) {
+export function organizationSchema(site = SITE) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: site.name,
-    url: site.url.replace(/\/+$/, '') + '/',
+    url: siteRoot(),
     description: site.description,
+    logo: canonical(site.url, 'favicon.svg'),
   };
 }
 
-export function webApplicationSchema({ site, tool, pageUrl }) {
+export function webApplicationSchema({ site = SITE, tool, pageUrl }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: tool.name,
     applicationCategory: 'UtilitiesApplication',
+    applicationSubCategory: 'Calculator',
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
     url: pageUrl,
     description: tool.metaDescription,
+    inLanguage: 'en',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    isPartOf: { '@type': 'WebSite', name: site.name, url: site.url.replace(/\/+$/, '') + '/' },
+    publisher: { '@type': 'Organization', name: site.name, url: siteRoot() },
+    isPartOf: { '@type': 'WebSite', name: site.name, url: siteRoot() },
   };
 }
 
-export function breadcrumbSchema({ site, items }) {
+export function faqSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
+export function breadcrumbSchema({ site = SITE, items }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

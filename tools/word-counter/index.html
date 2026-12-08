@@ -15,38 +15,103 @@
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Word Counter: Words, Characters and Reading Time</title>
-    <meta name="description" content="Count words, characters, sentences and paragraphs as you type, with an estimated reading time. Works offline in your browser.">
+    <title>Word Counter: Words, Characters, Sentences and Reading Time</title>
+    <meta name="description" content="Paste text to count words, characters with and without spaces, sentences, paragraphs and reading time. The counting rules are stated on the page.">
     <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/word-counter/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Word Counter: Words, Characters and Reading Time">
-    <meta property="og:description" content="Count words, characters, sentences and paragraphs as you type, with an estimated reading time. Works offline in your browser.">
+    <meta property="og:site_name" content="EverydayTools">
+    <meta property="og:title" content="Word Counter: Words, Characters, Sentences and Reading Time">
+    <meta property="og:description" content="Paste text to count words, characters with and without spaces, sentences, paragraphs and reading time. The counting rules are stated on the page.">
     <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/word-counter/">
-    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta property="og:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Word Counter: Words, Characters and Reading Time">
-    <meta name="twitter:description" content="Count words, characters, sentences and paragraphs as you type, with an estimated reading time. Works offline in your browser.">
+    <meta name="twitter:title" content="Word Counter: Words, Characters, Sentences and Reading Time">
+    <meta name="twitter:description" content="Paste text to count words, characters with and without spaces, sentences, paragraphs and reading time. The counting rules are stated on the page.">
+    <meta name="twitter:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Word Counter",
   "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Calculator",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
   "url": "https://ahmedshafik5050.github.io/everydaytools/tools/word-counter/",
-  "description": "Count words, characters, sentences and paragraphs as you type, with an estimated reading time. Works offline in your browser.",
+  "description": "Paste text to count words, characters with and without spaces, sentences, paragraphs and reading time. The counting rules are stated on the page.",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "name": "EverydayTools",
     "url": "https://ahmedshafik5050.github.io/everydaytools/"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is the count different from my word processor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Editors disagree about hyphenated words, numbers with separators and standalone dashes. A phrase like \"state-of-the-art\" is one word here and can be one or four in another tool. If a limit is strict, check which tool the person setting the limit will use, and leave a margin rather than landing exactly on the number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my text show zero sentences?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sentences are counted from end punctuation only. A heading, a caption or a line without a full stop, question mark or exclamation mark reads as zero sentences. That rule is the same one most counters use, and it is stated on the page rather than hidden, so you can judge whether the figure means what you need."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do emoji and accented letters count as one character?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Here they do, because the count is of visible characters. Some systems count storage units instead, so an emoji can register as two and a character like é can register as one or two depending on how it was typed. For a hard character limit, stay a few characters under it rather than trusting any single counter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many characters should a meta description be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Around 150 to 160 characters including spaces, which is what most search results show before cutting off. Use the characters figure with spaces, not the word count, and check the first 120 characters read well on their own in case the rest is truncated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are paragraphs counted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By blank lines between blocks of text. A single line break inside a block keeps it as one paragraph, which matches how HTML and most forms treat paragraphs. Paste from a PDF and you may get a paragraph per line, so the count can look high until the stray line breaks are removed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the text saved or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The counting runs in the page as you type, there is no request to a server, and nothing is written to storage. Closing the tab discards the text, so copy anything you want to keep before you leave."
+      }
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -118,7 +183,7 @@
         <div class="tool-layout">
           <div class="stack stack--loose">
             <section class="calculator" aria-labelledby="calculator-heading">
-          <h2 class="calculator__title" id="calculator-heading">Word Counter</h2>
+          <h2 class="calculator__title" id="calculator-heading">Count the words in your text</h2>
           <form data-tool="wordCounter" novalidate>
             <div class="calculator__fields calculator__fields--single">
           <div class="field-group">
@@ -149,62 +214,113 @@
 
             <section class="prose" aria-labelledby="about-tool-heading">
               <h2 id="about-tool-heading">How the word counter works</h2>
-              <p>A word count is a simple idea with a few honest edge cases. Words are counted by splitting on whitespace, so a hyphenated word counts once and so does a number. Characters are counted as you see them, which means an emoji or an accented letter counts as one character rather than the two storage units some systems use. Characters without spaces removes every space, tab and line break, which is the figure word processors and translation quotes usually want.</p>
-            <p>Sentences follow one clear rule: a sentence ends at a run of full stops, exclamation marks, question marks or the Arabic question mark, followed by a space or the end of the text. Text with no end punctuation therefore reports zero sentences, even when it reads as a sentence. That rule is stated here rather than hidden, so you can tell whether the figure matches what you are measuring.</p>
-            <p>Paragraphs are counted by splitting on blank lines, which is how most editors and submission forms define them. Reading time assumes 200 words per minute, a common middle figure for adult silent reading, and never reports less than one minute for non-empty text. Use the counts for essays with a word limit, meta descriptions, product copy, subtitles, translation pricing or a quick check before publishing.</p>
+              <p>Words are counted by splitting on whitespace, so "well-known" is one word and so is "2026". A line break counts as a separator, which means a bulleted list reports one word per item even when the items are phrases rather than sentences. That matches most text editors, and it is the rule this page uses, stated here so you can tell when a different tool will disagree.</p>
+            <p>Sentences follow a single rule: a run of full stops, exclamation marks, question marks or the Arabic question mark ends a sentence when it is followed by a space or by the end of the text. Text without end punctuation therefore reports zero sentences, even when it reads like one. Paragraphs are counted by blank lines, which is how submission forms and most editors define a paragraph.</p>
+            <p>Characters are counted as visible characters, so an accented letter or an emoji counts once even though some systems store it in two units. Reading time assumes 200 words a minute and rounds up, so any text over 200 words reports at least two minutes. Everything is calculated in the page as you type, and nothing you paste is stored or transmitted.</p>
             </section>
 
             <section class="prose" aria-labelledby="how-to-heading">
               <h2 id="how-to-heading">How to use it</h2>
               <ol class="steps">
-                <li><strong>Paste or type your text.</strong> Use the box below. Counts update as you type, so there is no need to press a button.</li>
-            <li><strong>Read the counts.</strong> Words, characters with and without spaces, sentences, paragraphs and reading time all come from the same text.</li>
-            <li><strong>Compare against your limit.</strong> Check the words figure against the limit you are writing for, or the characters figure against a field that counts characters.</li>
-            <li><strong>Clear and start again.</strong> Reset empties the box. Nothing was stored, so there is no draft to delete anywhere else.</li>
+                <li><strong>Paste or type your text.</strong> Drop the text into the box. Counts update on every keystroke, so there is no button to press and no way to forget one.</li>
+            <li><strong>Read the counts you need.</strong> Words, characters with and without spaces, sentences, paragraphs and reading time all come from the same text at the same moment.</li>
+            <li><strong>Compare with the limit you are writing to.</strong> Check the word figure against an essay or article limit, or the character figure against a field that counts characters. Use the figure without spaces for translation quotes, which are usually priced that way.</li>
+            <li><strong>Clear the box to start again.</strong> Reset empties the field and returns the counts to zero. There is no draft stored anywhere, so nothing needs deleting afterwards.</li>
               </ol>
             </section>
 
             <section class="prose" aria-labelledby="formula-heading">
               <h2 id="formula-heading">The formula</h2>
               <p><strong>Words</strong></p>
-            <code class="formula">split the trimmed text on runs of whitespace</code>
+            <code class="formula">split the trimmed text on runs of whitespace, then count the pieces</code>
             <p><strong>Characters</strong></p>
-            <code class="formula">count code points, including spaces and punctuation</code>
+            <code class="formula">count visible characters, including spaces and punctuation</code>
+            <p><strong>Characters without spaces</strong></p>
+            <code class="formula">remove every space, tab and line break, then count what is left</code>
             <p><strong>Sentences</strong></p>
-            <code class="formula">count runs of . ! ? ؟ that end at whitespace or the end of the text</code>
+            <code class="formula">count runs of . ! ? ؟ that end at whitespace or at the end of the text</code>
+            <p><strong>Paragraphs</strong></p>
+            <code class="formula">split on blank lines, then count the blocks that contain anything</code>
             <p><strong>Reading time</strong></p>
-            <code class="formula">ceiling of words ÷ 200, with a minimum of one minute</code>
+            <code class="formula">ceiling of words ÷ 200, with a minimum of one minute for any non-empty text</code>
+              <h3 id="formula-variables-heading">What each part means</h3>
+              <dl class="var-list" aria-labelledby="formula-variables-heading">
+              <div class="var-list__row">
+                <dt class="var-list__term">words</dt>
+                <dd class="var-list__desc">pieces of text separated by whitespace, which is what most word limits count</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">characters</dt>
+                <dd class="var-list__desc">every visible character, spaces included, which is what character limits count</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">characters without spaces</dt>
+                <dd class="var-list__desc">the same count with all whitespace removed, used for translation pricing and some print specifications</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">reading time</dt>
+                <dd class="var-list__desc">an estimate at 200 words per minute, rounded up to whole minutes</dd>
+              </div>
+              </dl>
             </section>
 
-            <section aria-labelledby="example-heading">
-              <h2 id="example-heading" class="section__title">Worked example</h2>
-              <div class="example" style="margin-top: var(--space-3);">
-                <p>The text "Hello world" has two words and eleven characters, one of which is a space.</p>
-            <p>It has no end punctuation, so the sentence count is zero under the rule above.</p>
-            <p>Four hundred and one words would show a reading time of three minutes, because 401 ÷ 200 is 2.005 and rounds up.</p>
+            <section class="prose" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Worked examples</h2>
+              <div class="example">
+                <h3 class="example__title">Two words, no sentence</h3>
+                <p>The text "Hello world" contains 2 words and 11 characters, 10 of them without the space.</p>
+                <p>It has no end punctuation, so the sentence count is 0 under the rule on this page, and the paragraph count is 1.</p>
+                <p>Reading time is 1 minute, the minimum for any non-empty text.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">Where the reading time jumps</h3>
+                <p>A text of exactly 400 words divides into 2 minutes, because 400 ÷ 200 = 2.</p>
+                <p>One more word makes it 401, and 401 ÷ 200 = 2.005, which rounds up to 3 minutes.</p>
+                <p>That step is not a bug: reading time is reported in whole minutes, so it jumps at each multiple of 200 rather than creeping up smoothly.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">A sentence in Arabic</h3>
+                <p>The text "كيف حالك؟ أنا بخير." contains 4 words, 19 characters and 2 sentences.</p>
+                <p>The Arabic question mark ends the first sentence, which is why the counter recognises it alongside the Latin question mark.</p>
+                <p>Written the same way with no punctuation, the same words would report 0 sentences and 1 paragraph.</p>
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+            <section class="prose" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
               <div class="faq" style="margin-top: var(--space-3);">
                 <div class="faq__item">
+              <h3 class="faq__q">Why is the count different from my word processor?</h3>
+              <p class="faq__a">Editors disagree about hyphenated words, numbers with separators and standalone dashes. A phrase like "state-of-the-art" is one word here and can be one or four in another tool. If a limit is strict, check which tool the person setting the limit will use, and leave a margin rather than landing exactly on the number.</p>
+            </div>
+            <div class="faq__item">
               <h3 class="faq__q">Why does my text show zero sentences?</h3>
-              <p class="faq__a">Sentences are counted from end punctuation only. A line without a full stop, question mark or exclamation mark reads as zero sentences, which is the same rule most counters use.</p>
+              <p class="faq__a">Sentences are counted from end punctuation only. A heading, a caption or a line without a full stop, question mark or exclamation mark reads as zero sentences. That rule is the same one most counters use, and it is stated on the page rather than hidden, so you can judge whether the figure means what you need.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">How are emoji and accented letters counted?</h3>
-              <p class="faq__a">Each visible character counts as one, so an emoji counts once even though it takes two units of storage. This matches what a reader sees rather than what a file contains.</p>
+              <h3 class="faq__q">Do emoji and accented letters count as one character?</h3>
+              <p class="faq__a">Here they do, because the count is of visible characters. Some systems count storage units instead, so an emoji can register as two and a character like é can register as one or two depending on how it was typed. For a hard character limit, stay a few characters under it rather than trusting any single counter.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Is my text uploaded anywhere?</h3>
-              <p class="faq__a">No. The counting happens in your browser and the text is never sent to a server, saved in a cookie, or kept after you close the page.</p>
+              <h3 class="faq__q">How many characters should a meta description be?</h3>
+              <p class="faq__a">Around 150 to 160 characters including spaces, which is what most search results show before cutting off. Use the characters figure with spaces, not the word count, and check the first 120 characters read well on their own in case the rest is truncated.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">How accurate is the reading time?</h3>
-              <p class="faq__a">It is an estimate at 200 words per minute. Dense technical text reads slower and a script reads faster, so treat the figure as a planning aid rather than a promise.</p>
+              <h3 class="faq__q">How are paragraphs counted?</h3>
+              <p class="faq__a">By blank lines between blocks of text. A single line break inside a block keeps it as one paragraph, which matches how HTML and most forms treat paragraphs. Paste from a PDF and you may get a paragraph per line, so the count can look high until the stray line breaks are removed.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Is the text saved or sent anywhere?</h3>
+              <p class="faq__a">No. The counting runs in the page as you type, there is no request to a server, and nothing is written to storage. Closing the tab discards the text, so copy anything you want to keep before you leave.</p>
             </div>
               </div>
+            </section>
+
+            <section class="prose" aria-labelledby="see-also-heading">
+              <h2 id="see-also-heading">Other tools for the same sums</h2>
+              <p>If you need to know how far through a word limit you are, <a href="/everydaytools/tools/percentage-calculator/">the percentage calculator</a> turns words written and words allowed into a share of the target.</p>
+              <p>For the dates that usually sit alongside a piece of writing, such as a deadline or a publication date, <a href="/everydaytools/tools/age-calculator/">the age calculator</a> measures the gap between two calendar dates.</p>
+              <p>The rest of the set is on <a href="/everydaytools/">the EverydayTools home page</a>, including the money tools.</p>
             </section>
           </div>
 

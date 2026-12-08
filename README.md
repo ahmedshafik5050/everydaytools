@@ -21,6 +21,8 @@ npm test             # run the unit tests (Vitest, node environment)
 npm run build        # generate the pages and build dist/
 npm run preview      # serve dist/ locally
 npm run dev          # generate the pages and start the Vite dev server
+npm run check:content # content checks: FAQ counts, title lengths, no duplicated copy
+npm run verify:browser # drive the built site in headless Chrome (needs a preview server)
 ```
 
 `npm run build` runs the generator first, so the HTML in the repository root is
@@ -88,18 +90,34 @@ sitemap stay consistent with the build.
 - Replace `contact@example.com` in `src/data/tools.js` (`SITE.contactEmail`)
   and in `src/data/pages.js` (the Contact page copy). Both are marked with
   `TODO before launch`.
-- Set the real site URL by building with `SITE_URL=https://... npm run build`,
-  otherwise canonical links and the sitemap use the placeholder
-  `https://USERNAME.github.io/everydaytools`.
+- The site URL defaults to `https://ahmedshafik5050.github.io/everydaytools`,
+  which matches the deploy workflow. Build with `SITE_URL=https://... npm run
+  build` if the site ever moves to a custom domain; canonical links, Open Graph
+  tags and the sitemap all follow that value.
 - Decide whether to add advertising. If AdSense is added, update the privacy
   policy first and add the publisher line to `public/ads.txt`.
 
-## Checks that were run
+## Checks
 
 - `npm test`: unit tests for the seven calculations, validation helpers and
   the age edge cases (leap days, end of month, future dates).
-- `npm run build`: production build of all 14 pages.
-- `node scripts/verify-browser.mjs`: opens the built site in headless Chrome,
-  fills each calculator, checks the results, checks the validation message,
-  checks reset, follows every internal link and saves screenshots. It needs a
-  preview server running at `http://127.0.0.1:4173/everydaytools/`.
+- `npm run check:content`: reads the copy in `src/data/tools/` and checks that
+  every tool page has a formula glossary, at least two worked examples, four to
+  six FAQs, a title and description of a sensible length, and no sentence or
+  phrase repeated across pages.
+- `npm run verify:browser`: opens the built site in headless Chrome at 390, 768
+  and 1440 CSS pixels, checks every route for one h1, heading order, canonical
+  URL, valid JSON-LD, horizontal overflow and console or network errors, runs
+  every calculator with normal, empty and invalid input, follows every internal
+  link and checks sitemap.xml, robots.txt and ads.txt. It needs a preview
+  server: `npm run build`, then `npm run preview` in another shell, then
+  `npm run verify:browser`.
+
+## Content on a tool page
+
+Each tool page carries, in order: the calculator, an explanation of what the
+calculation does, step by step instructions, the formula with a glossary of its
+variables, three worked examples, six questions and answers specific to that
+tool, and links to the tools that answer a neighbouring question. The copy for
+each page lives in its own module under `src/data/tools/` so one page can be
+read and edited without touching the other six.

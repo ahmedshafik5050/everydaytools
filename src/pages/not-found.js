@@ -11,7 +11,10 @@ export function renderNotFoundPage() {
         </div>
       </div>
       <div class="container">
-        ${renderToolGrid(TOOLS)}
+        <h2 class="section__title" id="tools-heading">Try one of the tools instead</h2>
+        <div style="margin-top: var(--space-5);">
+          ${renderToolGrid(TOOLS)}
+        </div>
       </div>
     </main>`;
 }

@@ -20,7 +20,7 @@ export const HOME = {
       },
       {
         title: 'The formula is on the page',
-        text: 'Each tool shows the formula it uses and a worked example with real numbers, so you can check the result instead of trusting it.',
+        text: 'Each tool prints the formula it uses and walks through three worked examples with real numbers, so you can check a result instead of trusting it.',
       },
       {
         title: 'Nothing to sign up for',
@@ -53,7 +53,7 @@ export const ABOUT = {
     {
       heading: 'What this site is',
       paragraphs: [
-        'EverydayTools is a collection of seven browser calculators: percentage, age, discount, salary, tip, word count and loan. Each one does a single job, shows the formula behind it and gives a worked example with real numbers. The site has no accounts, no downloads and no paid tier.',
+        'EverydayTools is a collection of seven browser calculators: percentage, age, discount, salary, tip, word count and loan. Each one does a single job, shows the formula behind it and works through three examples with real numbers. The site has no accounts, no downloads and no paid tier.',
         'The tools exist because the same few sums come up constantly, and most of the pages that answer them are buried under advertising, pop ups or a sign up form. A calculator should open, take three numbers and give an answer.',
       ],
     },

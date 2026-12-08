@@ -370,3 +370,48 @@ textarea.field__control {
   color: var(--color-text-muted);
   overflow-x: auto;
 }
+
+/* Formula variable glossary and worked example blocks on tool pages. */
+.var-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: var(--space-4);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.var-list__row {
+  display: grid;
+  grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.var-list__term {
+  font-family: var(--font-mono);
+  font-size: var(--fs-200);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.var-list__desc {
+  margin: 0;
+  font-size: var(--fs-200);
+  color: var(--color-text-muted);
+}
+
+.example__title {
+  font-size: var(--fs-300);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.prose .example__title {
+  margin-top: 0;
+}
+
+.example + .example {
+  margin-top: var(--space-4);
+}

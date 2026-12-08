@@ -15,38 +15,103 @@
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Tip Calculator: Tip Amount and Split per Person</title>
-    <meta name="description" content="Work out the tip, the total bill and the amount each person pays. Enter a bill, a tip percentage and the number of people at the table.">
+    <title>Tip Calculator: Tip, Total and Split per Person</title>
+    <meta name="description" content="Work out the tip, the total and what each person pays from a bill, a percentage and a headcount. Includes the pre-tax versus post-tax difference.">
     <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/tip-calculator/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Tip Calculator: Tip Amount and Split per Person">
-    <meta property="og:description" content="Work out the tip, the total bill and the amount each person pays. Enter a bill, a tip percentage and the number of people at the table.">
+    <meta property="og:site_name" content="EverydayTools">
+    <meta property="og:title" content="Tip Calculator: Tip, Total and Split per Person">
+    <meta property="og:description" content="Work out the tip, the total and what each person pays from a bill, a percentage and a headcount. Includes the pre-tax versus post-tax difference.">
     <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/tip-calculator/">
-    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta property="og:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Tip Calculator: Tip Amount and Split per Person">
-    <meta name="twitter:description" content="Work out the tip, the total bill and the amount each person pays. Enter a bill, a tip percentage and the number of people at the table.">
+    <meta name="twitter:title" content="Tip Calculator: Tip, Total and Split per Person">
+    <meta name="twitter:description" content="Work out the tip, the total and what each person pays from a bill, a percentage and a headcount. Includes the pre-tax versus post-tax difference.">
+    <meta name="twitter:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Tip Calculator",
   "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Calculator",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
   "url": "https://ahmedshafik5050.github.io/everydaytools/tools/tip-calculator/",
-  "description": "Work out the tip, the total bill and the amount each person pays. Enter a bill, a tip percentage and the number of people at the table.",
+  "description": "Work out the tip, the total and what each person pays from a bill, a percentage and a headcount. Includes the pre-tax versus post-tax difference.",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "name": "EverydayTools",
     "url": "https://ahmedshafik5050.github.io/everydaytools/"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I tip on the bill before or after tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Conventions differ by country and even by city, so there is no universal answer. Tipping on the pre-tax amount is common where sales tax is high, because the tax is not service. The important thing is that everyone at the table uses the same base, since 18% of a taxed total is meaningfully more than 18% of the food."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the bill already includes a service charge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the bill without the service charge, then decide whether to add anything on top. Charging a percentage on a total that already contains a service charge means paying a tip on a tip. For groups of six or more this is the most common way people overpay without noticing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I handle a bill where people ordered very differently?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Split the food by what each person ordered and the tip evenly. Use the per-person tip figure from this page, add each diner's own items, and the total is fair without a spreadsheet. Splitting the whole total by head is quicker but quietly subsidises the person who ordered the expensive dish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much should I round the per-person amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Round to the smallest note or coin that is easy to leave. On a card payment the exact figure is fine, and on cash most people round up. The calculator shows six decimals so you can see what the rounding costs before choosing, rather than discovering it afterwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the tip percentage be 0, or more than 100?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero is allowed, which is what you want when service is already included and you are only splitting the bill. The field stops at 100 because a tip larger than the bill itself is almost always a mistyped digit rather than an intention."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the number of people have to be a whole number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A share belongs to a person, so 2.5 people has no meaning for splitting a bill. If someone is paying half a share, split between the number of full shares instead and adjust that one person's contribution by hand. Fractions of a person are a common cause of confusing results in other tip apps."
+      }
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -118,7 +183,7 @@
         <div class="tool-layout">
           <div class="stack stack--loose">
             <section class="calculator" aria-labelledby="calculator-heading">
-          <h2 class="calculator__title" id="calculator-heading">Tip Calculator</h2>
+          <h2 class="calculator__title" id="calculator-heading">Work out a tip and split it</h2>
           <form data-tool="tip" novalidate>
             <div class="calculator__fields">
           <div class="field-group">
@@ -159,18 +224,18 @@
 
             <section class="prose" aria-labelledby="about-tool-heading">
               <h2 id="about-tool-heading">How the tip calculator works</h2>
-              <p>Tipping is arithmetic with a social layer on top. The bill is the base, the tip percentage is applied to it, and the two together are divided by the number of people paying. This calculator gives all four figures: the tip, the total, each person share of the total, and each person share of the tip alone, which is handy when one person covers the tip and the rest split the food.</p>
-            <p>Whether the tip is calculated on the bill before or after tax is a local convention, and practices differ between cities and countries. Enter whichever figure the people at the table consider fair, and note what you used so nobody has to redo the sum. Some restaurants add a service charge for larger groups, in which case the bill you enter should be the amount before that charge is applied twice.</p>
-            <p>Splitting evenly is the easy case. When people ordered very different things, splitting the total by head can feel unfair, and a common compromise is to split the food by what each person ordered and the tip evenly. The per-person tip figure is there to make that second version quick to work out.</p>
+              <p>The arithmetic of a tip is short: a percentage of the bill, added on, then divided by the number of people paying. The social part is longer. Whether the percentage applies to the bill before or after tax, whether a service charge is already included, and who is paying for whom all change the answer, and the panel gives you four figures so the table can settle it without arguing about a calculator.</p>
+            <p>The difference between pre-tax and post-tax tipping is real money on a large bill. If tax is 10% and you tip 18% on the taxed total instead of the food, you tip 18% of 132 rather than 18% of 120, which is 2.16 more on that bill. Neither approach is wrong, but the table should agree on which one it is using before the card comes out.</p>
+            <p>Splitting by head is the easy case and the fairest one only when people ordered roughly the same. When one person had the steak and another had soup, most groups split the food by what each person ordered and the tip evenly. The per-person tip figure is there for exactly that: add each person's own food to their share of the tip.</p>
             </section>
 
             <section class="prose" aria-labelledby="how-to-heading">
               <h2 id="how-to-heading">How to use it</h2>
               <ol class="steps">
-                <li><strong>Enter the bill.</strong> Use the amount before the tip, without a currency symbol.</li>
-            <li><strong>Set the tip percentage.</strong> Type any rate from 0 to 100. The default is 15%, which is a common starting point rather than a rule.</li>
-            <li><strong>Enter how many people are paying.</strong> A whole number of one or more. Use the number of people sharing the bill, not the number at the table, if someone is not paying.</li>
-            <li><strong>Press Calculate tip.</strong> The panel shows the tip, the total and the per-person amounts, ready to copy or read out.</li>
+                <li><strong>Enter the bill.</strong> Type the amount before the tip. Decide first whether that figure includes tax or not, and stay consistent with the percentage you choose.</li>
+            <li><strong>Set the tip percentage.</strong> The default of 15% is a starting point, not a rule. Type any rate from 0 to 100, including rates like 12.5 for a local convention.</li>
+            <li><strong>Enter the number of people paying.</strong> Use the number splitting the bill, which is not always the number at the table. Whole numbers only, from 1 to 10,000.</li>
+            <li><strong>Read the four figures.</strong> The tip, the total, each person's share of the total and each person's share of the tip. Round up to a convenient note or coin if that is the local habit.</li>
               </ol>
             </section>
 
@@ -182,37 +247,86 @@
             <code class="formula">total = bill + tip</code>
             <p><strong>Per person</strong></p>
             <code class="formula">per person = total ÷ number of people</code>
+            <p><strong>Tip share per person</strong></p>
+            <code class="formula">tip per person = tip ÷ number of people</code>
+              <h3 id="formula-variables-heading">What each part means</h3>
+              <dl class="var-list" aria-labelledby="formula-variables-heading">
+              <div class="var-list__row">
+                <dt class="var-list__term">bill</dt>
+                <dd class="var-list__desc">the amount before the tip, either with or without tax depending on the local habit, as long as you say which</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">tip percentage</dt>
+                <dd class="var-list__desc">the rate the table agrees on, applied to the bill</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">people</dt>
+                <dd class="var-list__desc">how many people are paying, which can be fewer than the number seated</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">per person</dt>
+                <dd class="var-list__desc">each payer's share of the bill plus the tip, before any rounding up</dd>
+              </div>
+              </dl>
             </section>
 
-            <section aria-labelledby="example-heading">
-              <h2 id="example-heading" class="section__title">Worked example</h2>
-              <div class="example" style="margin-top: var(--space-3);">
-                <p>A bill of 100 split between two people with a 10% tip.</p>
-            <p>The tip is 10, so the total is 110.</p>
-            <p>Each person pays 55, of which 5 is their share of the tip.</p>
+            <section class="prose" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Worked examples</h2>
+              <div class="example">
+                <h3 class="example__title">A simple split between two</h3>
+                <p>A bill of 100 with a 10% tip, split two ways.</p>
+                <p>The tip is 10, so the total is 110 and each person pays 55, of which 5 is their share of the tip.</p>
+                <p>Rounded up to a round note, most people would leave 60 each, which is a 20% tip rather than 10%.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">An awkward bill, three ways</h3>
+                <p>A bill of 87.40 with an 18% tip, split three ways.</p>
+                <p>The tip is 15.732 and the total is 103.132, so each person owes 34.377333 before rounding.</p>
+                <p>That is 34.38 each to the cent, or 35 each if the table rounds up, which adds 1.868 to the tip in total.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">The case that surprises people: tipping on the taxed total</h3>
+                <p>A meal costs 120 before tax, tax is 10%, so the receipt shows 132.</p>
+                <p>An 18% tip on the pre-tax food is 21.60. An 18% tip on the taxed total is 23.76.</p>
+                <p>The difference is 2.16 for the same percentage, which is exactly 18% of the 12 of tax. On a bill of 400 the same slip costs over 7.</p>
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+            <section class="prose" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
               <div class="faq" style="margin-top: var(--space-3);">
                 <div class="faq__item">
-              <h3 class="faq__q">Should the tip be on the bill before or after tax?</h3>
-              <p class="faq__a">Conventions vary by country and city. Tipping on the pre-tax amount is common where tax is high, and tipping on the total is common elsewhere. Enter the base you and the table agree on.</p>
+              <h3 class="faq__q">Should I tip on the bill before or after tax?</h3>
+              <p class="faq__a">Conventions differ by country and even by city, so there is no universal answer. Tipping on the pre-tax amount is common where sales tax is high, because the tax is not service. The important thing is that everyone at the table uses the same base, since 18% of a taxed total is meaningfully more than 18% of the food.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">How do I round the per-person amount?</h3>
-              <p class="faq__a">Most groups round up to a convenient note or coin. The exact figure is shown to six decimals so you can see what the rounding costs before you decide.</p>
+              <h3 class="faq__q">What if the bill already includes a service charge?</h3>
+              <p class="faq__a">Enter the bill without the service charge, then decide whether to add anything on top. Charging a percentage on a total that already contains a service charge means paying a tip on a tip. For groups of six or more this is the most common way people overpay without noticing.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">What about a service charge already on the bill?</h3>
-              <p class="faq__a">If a service charge is included, enter the bill without it and set the tip to reflect what you want to add. Charging a percentage on top of an included service charge means paying twice.</p>
+              <h3 class="faq__q">How do I handle a bill where people ordered very differently?</h3>
+              <p class="faq__a">Split the food by what each person ordered and the tip evenly. Use the per-person tip figure from this page, add each diner's own items, and the total is fair without a spreadsheet. Splitting the whole total by head is quicker but quietly subsidises the person who ordered the expensive dish.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Can I split between more than two people?</h3>
-              <p class="faq__a">Yes, any whole number from 1 to 10000. The split is always even, so uneven orders need the per-person tip figure plus a manual split of the food.</p>
+              <h3 class="faq__q">How much should I round the per-person amount?</h3>
+              <p class="faq__a">Round to the smallest note or coin that is easy to leave. On a card payment the exact figure is fine, and on cash most people round up. The calculator shows six decimals so you can see what the rounding costs before choosing, rather than discovering it afterwards.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Can the tip percentage be 0, or more than 100?</h3>
+              <p class="faq__a">Zero is allowed, which is what you want when service is already included and you are only splitting the bill. The field stops at 100 because a tip larger than the bill itself is almost always a mistyped digit rather than an intention.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Why does the number of people have to be a whole number?</h3>
+              <p class="faq__a">A share belongs to a person, so 2.5 people has no meaning for splitting a bill. If someone is paying half a share, split between the number of full shares instead and adjust that one person's contribution by hand. Fractions of a person are a common cause of confusing results in other tip apps.</p>
             </div>
               </div>
+            </section>
+
+            <section class="prose" aria-labelledby="see-also-heading">
+              <h2 id="see-also-heading">Other tools for the same sums</h2>
+              <p>If the tip is only part of the sum you need, <a href="/everydaytools/tools/percentage-calculator/">the percentage calculator</a> handles a plain rate on any number, including rates above 100.</p>
+              <p>For a percentage coming off a bill instead of going on, <a href="/everydaytools/tools/discount-calculator/">the discount calculator</a> shows the saving and the price after the reduction.</p>
+              <p>Every tool on the site is listed on <a href="/everydaytools/">the EverydayTools home page</a>, with a one-line description of each.</p>
             </section>
           </div>
 

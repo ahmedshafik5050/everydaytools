@@ -51,6 +51,11 @@
   .result__headline {
     font-size: var(--fs-500);
   }
+
+  .var-list__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {

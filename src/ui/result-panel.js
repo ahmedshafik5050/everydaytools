@@ -9,6 +9,7 @@ export function resultToText({ headline, rows = [] }) {
 
 export function renderResult(root, { headline, rows = [], table = null, note = '' }) {
   const box = root.querySelector('[data-result]');
+  const errorEl = root.querySelector('[data-error]');
   const headlineEl = root.querySelector('[data-headline]');
   const rowsEl = root.querySelector('[data-rows]');
   const tableEl = root.querySelector('[data-table]');
@@ -69,6 +70,11 @@ export function renderResult(root, { headline, rows = [], table = null, note = '
   if (noteEl) {
     noteEl.textContent = note;
     noteEl.hidden = note === '';
+  }
+
+  if (errorEl) {
+    errorEl.textContent = '';
+    errorEl.hidden = true;
   }
 
   box.hidden = false;

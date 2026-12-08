@@ -15,38 +15,103 @@
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Loan Calculator: Monthly Payment, Total Interest</title>
-    <meta name="description" content="Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.">
+    <title>Loan Calculator: Monthly Payment and Total Interest</title>
+    <meta name="description" content="Work out the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year table showing how the balance falls.">
     <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/loan-calculator/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Loan Calculator: Monthly Payment, Total Interest">
-    <meta property="og:description" content="Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.">
+    <meta property="og:site_name" content="EverydayTools">
+    <meta property="og:title" content="Loan Calculator: Monthly Payment and Total Interest">
+    <meta property="og:description" content="Work out the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year table showing how the balance falls.">
     <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/loan-calculator/">
-    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta property="og:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Loan Calculator: Monthly Payment, Total Interest">
-    <meta name="twitter:description" content="Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.">
+    <meta name="twitter:title" content="Loan Calculator: Monthly Payment and Total Interest">
+    <meta name="twitter:description" content="Work out the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year table showing how the balance falls.">
+    <meta name="twitter:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Loan Calculator",
   "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Calculator",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
   "url": "https://ahmedshafik5050.github.io/everydaytools/tools/loan-calculator/",
-  "description": "Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.",
+  "description": "Work out the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year table showing how the balance falls.",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "name": "EverydayTools",
     "url": "https://ahmedshafik5050.github.io/everydaytools/"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is the total interest lower than the rate times the loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because interest is charged on the balance, and the balance falls with every payment. On 12,000 at 12% over one year, 12% of the original sum would be 1,440, but the average balance across the year is about 6,500, so the real charge is about 794. The longer the term, the closer the total interest gets to the simple rate calculation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the year-by-year table show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For each year it lists how much of the payments went to principal, how much went to interest, and the balance left at the end. Early years are interest-heavy and later years are principal-heavy. The final row ends at a zero balance, which is the check that the payment is right."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might the last payment differ from the monthly figure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The monthly payment is rounded to the cent, and thirty years of rounding leaves a few cents either way, so a real lender adjusts the final instalment to clear the balance exactly. This page rounds the payment first and totals from it, so the figures on screen agree with each other to the cent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I model a variable rate, fees or overpayments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in one run. The model assumes one fixed rate and equal payments. For a rate change, run the calculation again on the remaining balance at the new rate for the remaining term. Overpayments save the most when made early, so if you plan them, ask the lender for a schedule that includes them rather than estimating from this page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the annual rate the same as the APR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The APR includes fees and the timing of payments, so it is always equal to or higher than the nominal rate entered here. Two loans with the same nominal rate can have different APRs once arrangement fees are counted, which is why the APR is the number to compare when shopping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What term should I enter for a mortgage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The term in whole years as the lender states it: 25 for a typical long mortgage, 30 in the United States, 20 or 15 for shorter deals. The field accepts 1 to 50 years. If a lender quotes a term in months, divide by 12 and note that a 330-month term does not fit a whole-year field."
+      }
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -118,7 +183,7 @@
         <div class="tool-layout">
           <div class="stack stack--loose">
             <section class="calculator" aria-labelledby="calculator-heading">
-          <h2 class="calculator__title" id="calculator-heading">Loan Calculator</h2>
+          <h2 class="calculator__title" id="calculator-heading">Work out a monthly repayment</h2>
           <form data-tool="loan" novalidate>
             <div class="calculator__fields">
           <div class="field-group">
@@ -159,18 +224,18 @@
 
             <section class="prose" aria-labelledby="about-tool-heading">
               <h2 id="about-tool-heading">How the loan calculator works</h2>
-              <p>A fixed-rate loan with equal payments works by charging interest on whatever balance is left, then using the rest of the payment to reduce that balance. Early payments are mostly interest because the balance is large; later payments are mostly principal. The standard formula solves for the payment that clears the balance exactly after the last month, which is why a loan with any interest costs more in total than the amount borrowed.</p>
-            <p>This calculator uses the textbook amortisation formula with a constant monthly rate, and it shows the monthly payment, the total repaid over the term and the total interest. A year-by-year table breaks the same numbers down so you can see how much of each year goes to interest and how quickly the balance falls. That table is often the most useful part: it shows why paying a little extra early saves more than paying the same amount later.</p>
-            <p>What the calculation leaves out matters too. Arrangement fees, insurance, late payment charges and any rate that changes during the term are all outside it, and so is the effect of making overpayments. Treat the output as a clean model of the loan itself, then ask the lender for the total cost of credit, which is the figure that includes the fees this page cannot see.</p>
+              <p>A repayment loan charges interest on the balance that is still outstanding, then uses whatever is left of the payment to reduce that balance. Because the balance starts large, the first payments are mostly interest and only a little principal. As the balance falls, the interest charge falls with it and more of each payment goes to the principal. The last payment clears whatever is left.</p>
+            <p>The standard amortisation formula solves for the one payment that clears the loan exactly after the final month. That is why the monthly figure is not the loan divided by the number of months, and why a loan with any interest costs more in total than the amount borrowed. The year-by-year table shows the same arithmetic from the other direction: how much of each year went to interest and how much of the balance disappeared.</p>
+            <p>What the model leaves out matters as much as what it includes. Arrangement fees, insurance, late charges and any rate that changes during the term are all outside it, and so are overpayments. Treat the output as a clean picture of the loan itself, then ask the lender for the total cost of credit, which is the figure that includes the fees this page cannot see.</p>
             </section>
 
             <section class="prose" aria-labelledby="how-to-heading">
               <h2 id="how-to-heading">How to use it</h2>
               <ol class="steps">
-                <li><strong>Enter the amount borrowed.</strong> Use the principal, not the total you expect to repay. Any positive amount is accepted.</li>
-            <li><strong>Add the annual rate.</strong> Type the yearly interest rate as a percentage. Enter 0 to model an interest-free loan.</li>
-            <li><strong>Set the term in whole years.</strong> From 1 to 50 years. The tool converts it to months internally, so a 3 year term means 36 payments.</li>
-            <li><strong>Press Calculate loan.</strong> You get the monthly payment, the total repayment and the total interest, plus a year-by-year table of the balance.</li>
+                <li><strong>Enter the amount borrowed.</strong> Use the principal, meaning the sum actually handed over, not the total you expect to repay. It must be greater than zero.</li>
+            <li><strong>Add the annual interest rate.</strong> Type the yearly rate as a percentage, such as 7.5. Enter 0 to model an interest-free loan, which is a useful check that the payment equals the amount divided by the months.</li>
+            <li><strong>Set the term in whole years.</strong> From 1 to 50 years. A 30-year mortgage is entered as 30, and the tool converts it to 360 monthly payments internally.</li>
+            <li><strong>Press Calculate loan.</strong> The panel shows the monthly payment, the total repaid and the total interest, with a year-by-year table underneath that traces the balance down to zero.</li>
               </ol>
             </section>
 
@@ -182,39 +247,92 @@
             <code class="formula">n = years × 12</code>
             <p><strong>Monthly payment</strong></p>
             <code class="formula">payment = principal × r ÷ (1 − (1 + r) to the power of −n), and payment = principal ÷ n when the rate is 0</code>
+            <p><strong>Total repayment</strong></p>
+            <code class="formula">total = payment × n</code>
             <p><strong>Total interest</strong></p>
-            <code class="formula">total interest = payment × n − principal</code>
+            <code class="formula">total interest = total repayment − principal</code>
+              <h3 id="formula-variables-heading">What each part means</h3>
+              <dl class="var-list" aria-labelledby="formula-variables-heading">
+              <div class="var-list__row">
+                <dt class="var-list__term">principal</dt>
+                <dd class="var-list__desc">the amount borrowed, before any interest or fees</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">r</dt>
+                <dd class="var-list__desc">the monthly interest rate, which is the annual rate divided by 12 and then by 100</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">n</dt>
+                <dd class="var-list__desc">the number of monthly payments, which is the term in years multiplied by 12</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">payment</dt>
+                <dd class="var-list__desc">the fixed amount due each month, rounded to the cent before the total is worked out</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">total interest</dt>
+                <dd class="var-list__desc">everything paid above the amount borrowed, and the figure to compare offers with</dd>
+              </div>
+              </dl>
             </section>
 
-            <section aria-labelledby="example-heading">
-              <h2 id="example-heading" class="section__title">Worked example</h2>
-              <div class="example" style="margin-top: var(--space-3);">
-                <p>A 12000 loan over one year at 0% costs 1000 a month, with no interest at all.</p>
-            <p>The same 12000 at 12% a year costs about 1066.19 a month, which is 12794.28 over the year.</p>
-            <p>The difference, about 794.28, is the total interest on the loan.</p>
+            <section class="prose" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Worked examples</h2>
+              <div class="example">
+                <h3 class="example__title">An interest-free loan</h3>
+                <p>12,000 over one year at 0% is 12 monthly payments of 1,000.</p>
+                <p>The total repaid is 12,000 and the total interest is 0.</p>
+                <p>This is the only case where the payment really is the loan divided by the months, which makes it a good check on any other result.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">The case that surprises people: 12% does not mean 12% of the loan</h3>
+                <p>12,000 over one year at 12% costs 1,066.19 a month.</p>
+                <p>Twelve payments come to 12,794.28, so the total interest is 794.28 rather than the 1,440 you get by taking 12% of 12,000.</p>
+                <p>The reason is that the balance falls every month, and interest is charged on what is left, not on the original sum. The average balance over the year is roughly half the loan, which is why the interest is roughly half of 12% of it.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">Stretching the term</h3>
+                <p>The same 12,000 at 12% over two years drops the payment from 1,066.19 to 564.88.</p>
+                <p>The total repaid rises to 13,557.12, so the interest nearly doubles to 1,557.12.</p>
+                <p>A longer term always lowers the monthly figure and always raises the total cost. The yearly table makes the trade visible: in year one most of the payment is interest, and the balance barely moves.</p>
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+            <section class="prose" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
               <div class="faq" style="margin-top: var(--space-3);">
                 <div class="faq__item">
-              <h3 class="faq__q">What does amortisation mean?</h3>
-              <p class="faq__a">It is the schedule that splits each payment into interest and principal. Interest is charged on the remaining balance, so the principal portion grows over the term while the payment stays the same.</p>
+              <h3 class="faq__q">Why is the total interest lower than the rate times the loan?</h3>
+              <p class="faq__a">Because interest is charged on the balance, and the balance falls with every payment. On 12,000 at 12% over one year, 12% of the original sum would be 1,440, but the average balance across the year is about 6,500, so the real charge is about 794. The longer the term, the closer the total interest gets to the simple rate calculation.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Are fees or insurance included?</h3>
-              <p class="faq__a">No. Only the principal, the annual rate and the term are modelled. Arrangement fees, insurance and penalties are separate costs, and the total cost of credit from the lender is the figure that includes them.</p>
+              <h3 class="faq__q">What does the year-by-year table show?</h3>
+              <p class="faq__a">For each year it lists how much of the payments went to principal, how much went to interest, and the balance left at the end. Early years are interest-heavy and later years are principal-heavy. The final row ends at a zero balance, which is the check that the payment is right.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Why is the monthly payment not just the loan divided by the months?</h3>
-              <p class="faq__a">That would be true only at 0% interest. With interest, the lender charges on the outstanding balance every month, so the payment has to be higher to clear the loan within the term.</p>
+              <h3 class="faq__q">Why might the last payment differ from the monthly figure?</h3>
+              <p class="faq__a">The monthly payment is rounded to the cent, and thirty years of rounding leaves a few cents either way, so a real lender adjusts the final instalment to clear the balance exactly. This page rounds the payment first and totals from it, so the figures on screen agree with each other to the cent.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Can I model a variable rate?</h3>
-              <p class="faq__a">Not directly. The tool assumes one fixed rate for the whole term. For a rate that changes, run the calculation again at each new rate for the remaining balance and term.</p>
+              <h3 class="faq__q">Can I model a variable rate, fees or overpayments?</h3>
+              <p class="faq__a">Not in one run. The model assumes one fixed rate and equal payments. For a rate change, run the calculation again on the remaining balance at the new rate for the remaining term. Overpayments save the most when made early, so if you plan them, ask the lender for a schedule that includes them rather than estimating from this page.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Is the annual rate the same as the APR?</h3>
+              <p class="faq__a">No. The APR includes fees and the timing of payments, so it is always equal to or higher than the nominal rate entered here. Two loans with the same nominal rate can have different APRs once arrangement fees are counted, which is why the APR is the number to compare when shopping.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">What term should I enter for a mortgage?</h3>
+              <p class="faq__a">The term in whole years as the lender states it: 25 for a typical long mortgage, 30 in the United States, 20 or 15 for shorter deals. The field accepts 1 to 50 years. If a lender quotes a term in months, divide by 12 and note that a 330-month term does not fit a whole-year field.</p>
             </div>
               </div>
+            </section>
+
+            <section class="prose" aria-labelledby="see-also-heading">
+              <h2 id="see-also-heading">Other tools for the same sums</h2>
+              <p>Before committing to a repayment, <a href="/everydaytools/tools/salary-calculator/">the salary calculator</a> shows what take-home pay the monthly figure has to come out of.</p>
+              <p>To see the interest as a share of the amount borrowed, <a href="/everydaytools/tools/percentage-calculator/">the percentage calculator</a> turns the two numbers into a rate you can compare across offers.</p>
+              <p>The other calculators, including the discount and tip tools, are on <a href="/everydaytools/">the EverydayTools home page</a>.</p>
             </section>
           </div>
 

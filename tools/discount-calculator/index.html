@@ -15,38 +15,103 @@
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Discount Calculator: Sale Price and Amount Saved</title>
-    <meta name="description" content="Work out the money taken off a price and the price you pay. Enter an original price and a discount percentage to see both figures instantly.">
+    <title>Discount Calculator: Percent Off Price and Savings</title>
+    <meta name="description" content="Enter a price and a percentage off to see the money saved and what you pay. Shows why two 20% discounts are not 40% off, with worked numbers.">
     <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/discount-calculator/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Discount Calculator: Sale Price and Amount Saved">
-    <meta property="og:description" content="Work out the money taken off a price and the price you pay. Enter an original price and a discount percentage to see both figures instantly.">
+    <meta property="og:site_name" content="EverydayTools">
+    <meta property="og:title" content="Discount Calculator: Percent Off Price and Savings">
+    <meta property="og:description" content="Enter a price and a percentage off to see the money saved and what you pay. Shows why two 20% discounts are not 40% off, with worked numbers.">
     <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/discount-calculator/">
-    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta property="og:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Discount Calculator: Sale Price and Amount Saved">
-    <meta name="twitter:description" content="Work out the money taken off a price and the price you pay. Enter an original price and a discount percentage to see both figures instantly.">
+    <meta name="twitter:title" content="Discount Calculator: Percent Off Price and Savings">
+    <meta name="twitter:description" content="Enter a price and a percentage off to see the money saved and what you pay. Shows why two 20% discounts are not 40% off, with worked numbers.">
+    <meta name="twitter:image" content="https://ahmedshafik5050.github.io/everydaytools/images/og-image.svg">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Discount Calculator",
   "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Calculator",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
   "url": "https://ahmedshafik5050.github.io/everydaytools/tools/discount-calculator/",
-  "description": "Work out the money taken off a price and the price you pay. Enter an original price and a discount percentage to see both figures instantly.",
+  "description": "Enter a price and a percentage off to see the money saved and what you pay. Shows why two 20% discounts are not 40% off, with worked numbers.",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "name": "EverydayTools",
     "url": "https://ahmedshafik5050.github.io/everydaytools/"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do two 20% discounts make 40% off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, they make 36% off. The second discount is calculated on the price after the first, so 200 goes to 160 and then to 128. Only the first discount is measured on the original ticket price, and that is why a \"20% plus 20%\" promotion always sounds better than it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the order of two discounts change what I pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The final price is the same either way, because each step multiplies the previous one and multiplication ignores order. What changes is the money the second discount removes: 20% off 200 then 20% off 160 takes 40 then 32, while the same two rates the other way round still total 72. Shops tend to apply the larger percentage first for display reasons, not for the total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the discount come before or after sales tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before, in almost every tax system. Tax is charged on the price the customer actually pays, so a 10% discount reduces the tax too. Working tax out first and discounting afterwards overstates both the tax and the final price, and the difference shows up on the receipt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the original price from a sale price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide by one minus the rate. If something cost 150 after 25% off, then 150 ÷ 0.75 = 200. Dividing by 0.75 feels wrong to most people at first, which is why the reverse direction trips people up more often than the forward one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a 100% discount mean, and why is 120% rejected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 100% discount makes the item free: the money off equals the price and the final figure is zero. Above 100 the shop would be paying you to take the goods, which is a refund rather than a discount, so the field stops at 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I round the sale price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator keeps up to six decimals so the exact figure is visible, for example 62.993 on 89.99 at 30% off. Shops round that to 62.99, and some round to a friendly 62.95 or 63. Round once, at the end, and never round the intermediate discount, or the final figure drifts by a cent or two."
+      }
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -118,7 +183,7 @@
         <div class="tool-layout">
           <div class="stack stack--loose">
             <section class="calculator" aria-labelledby="calculator-heading">
-          <h2 class="calculator__title" id="calculator-heading">Discount Calculator</h2>
+          <h2 class="calculator__title" id="calculator-heading">Work out a sale price</h2>
           <form data-tool="discount" novalidate>
             <div class="calculator__fields">
           <div class="field-group">
@@ -154,18 +219,18 @@
 
             <section class="prose" aria-labelledby="about-tool-heading">
               <h2 id="about-tool-heading">How the discount calculator works</h2>
-              <p>A discount is a subtraction disguised as a percentage. The shop takes a share of the original price off, and the share is calculated on that original price. So 25% off a 200 item removes 50 and leaves 150. This calculator shows all three numbers at once: the original price, the amount taken off, and the final price, so a receipt or a price tag is easy to check.</p>
-            <p>The figure that catches people out is stacking. Two 20% discounts are not 40% off. The second discount applies to the already reduced price, so the real total reduction is 36%, and the order of the two discounts matters only when their percentages differ. If a shop advertises an extra 10% at the till, run the reduced price through the calculator a second time rather than adding the percentages together.</p>
-            <p>Sales tax is usually charged on the discounted price, not the original one, so in most places the tax comes after this calculation rather than before it. Enter the price without tax, apply the discount, and add tax to the result if you need the final amount out of pocket. Everything here runs in the browser with no data sent anywhere.</p>
+              <p>A discount is a percentage of the ticket price taken off at the till. The shop works out the percentage on the price before the reduction, so 25% off a 200 item removes 50 and leaves 150. The panel shows the original price, the amount removed and the price you pay together, which is what you need to check a receipt or compare two shops offering different percentages.</p>
+            <p>The part that catches shoppers is a second discount on top of the first. Two 20% reductions are not 40% off, because the second one is calculated on the reduced price: 200 becomes 160, then 128, which is 36% off in total. Swapping the order does not change the final price, since each step multiplies the last, but it does change how much money the second discount is worth.</p>
+            <p>Sales tax normally applies to the price after the discount, so take the reduction first and add tax to what is left. Keep the cents the calculator shows rather than rounding at each step, because rounding twice can leave you a penny away from the till. All of the arithmetic happens in the page, so a price you type is not sent anywhere.</p>
             </section>
 
             <section class="prose" aria-labelledby="how-to-heading">
               <h2 id="how-to-heading">How to use it</h2>
               <ol class="steps">
-                <li><strong>Enter the original price.</strong> Use the price before any reduction, without a currency symbol. Any value from zero upward is accepted.</li>
-            <li><strong>Enter the discount.</strong> Type the percentage off, from 0 to 100. A 100% discount gives a final price of zero.</li>
-            <li><strong>Press Calculate discount.</strong> You get the discount amount, the final price and the percentage saved, all from the same inputs.</li>
-            <li><strong>Check stacked offers one at a time.</strong> For an extra discount on top, copy the final price, paste it back as the new original price, and apply the second percentage.</li>
+                <li><strong>Enter the price before the discount.</strong> Use the ticket price, without a currency symbol. Zero is allowed, which is a quick way to check that the panel behaves.</li>
+            <li><strong>Enter the percentage off.</strong> Type 25 for a quarter off. Anything from 0 to 100 works, and 100 gives a final price of zero.</li>
+            <li><strong>Press Calculate discount.</strong> You get the money taken off, the final price and the percentage saved, all from the two numbers you entered.</li>
+            <li><strong>Handle a second discount separately.</strong> If there is an extra percentage at the till, copy the final price, paste it in as the new original price and apply the second percentage. Adding the two percentages together gives the wrong answer.</li>
               </ol>
             </section>
 
@@ -175,37 +240,86 @@
             <code class="formula">discount = original price × discount percentage ÷ 100</code>
             <p><strong>Final price</strong></p>
             <code class="formula">final price = original price − discount</code>
+            <p><strong>Final price in one step</strong></p>
+            <code class="formula">final price = original price × (1 − discount percentage ÷ 100)</code>
+              <h3 id="formula-variables-heading">What each part means</h3>
+              <dl class="var-list" aria-labelledby="formula-variables-heading">
+              <div class="var-list__row">
+                <dt class="var-list__term">original price</dt>
+                <dd class="var-list__desc">the price on the ticket, before anything is taken off</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">discount percentage</dt>
+                <dd class="var-list__desc">the share removed, between 0 and 100, calculated on the original price</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">discount</dt>
+                <dd class="var-list__desc">the money taken off, in the same currency as the price</dd>
+              </div>
+              <div class="var-list__row">
+                <dt class="var-list__term">final price</dt>
+                <dd class="var-list__desc">what you hand over, before any sales tax is added</dd>
+              </div>
+              </dl>
             </section>
 
-            <section aria-labelledby="example-heading">
-              <h2 id="example-heading" class="section__title">Worked example</h2>
-              <div class="example" style="margin-top: var(--space-3);">
-                <p>A jacket costs 200 and is advertised at 25% off.</p>
-            <p>25% of 200 is 50, so the discount is 50 and the final price is 150.</p>
-            <p>If a further 10% comes off at the till, 10% of 150 is 15, so you pay 135 in total. That is 32.5% off the original 200, not 35%.</p>
+            <section class="prose" aria-labelledby="examples-heading">
+              <h2 id="examples-heading">Worked examples</h2>
+              <div class="example">
+                <h3 class="example__title">A quarter off a 200 jacket</h3>
+                <p>25% of 200 is 50, so the discount is 50 and the jacket costs 150.</p>
+                <p>The one-step version is 200 × 0.75 = 150, which is quicker once you know the rate.</p>
+                <p>A 10% tax on the reduced price adds 15, so the amount out of pocket is 165.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">Two reductions in a row</h3>
+                <p>A 200 item is 20% off, and the shop takes another 20% at the till.</p>
+                <p>The first reduction takes 40 off, leaving 160. The second takes 32 off 160, leaving 128.</p>
+                <p>The total reduction is 72, which is 36% of 200, not 40%. The gap widens as the percentages grow: 70% then 30% comes to 79% off, because 200 falls to 60 and then to 42.</p>
+              </div>
+            <div class="example">
+                <h3 class="example__title">Why a rise and a fall of the same size do not cancel</h3>
+                <p>A price cut from 200 to 150 is 25% off.</p>
+                <p>Getting back from 150 to 200 is a rise of 50, which is 33.3% of 150.</p>
+                <p>So a shop that raises prices 25% and then advertises 25% off has not returned to the old price: 200 becomes 250, and 25% off that is 187.50. The percentage is always measured on the number you start from.</p>
               </div>
             </section>
 
-            <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+            <section class="prose" aria-labelledby="faq-heading">
+              <h2 id="faq-heading">Frequently asked questions</h2>
               <div class="faq" style="margin-top: var(--space-3);">
                 <div class="faq__item">
-              <h3 class="faq__q">Do two discounts add up?</h3>
-              <p class="faq__a">No. The second percentage applies to the already discounted price, so 20% then 20% is about 36% off, not 40%. Apply them one after another, using the new price as the starting point for the second.</p>
+              <h3 class="faq__q">Do two 20% discounts make 40% off?</h3>
+              <p class="faq__a">No, they make 36% off. The second discount is calculated on the price after the first, so 200 goes to 160 and then to 128. Only the first discount is measured on the original ticket price, and that is why a "20% plus 20%" promotion always sounds better than it is.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">Should I include sales tax?</h3>
-              <p class="faq__a">Enter the price before tax. In most places tax is charged on the discounted price, so apply the discount first and add tax to the final price afterwards.</p>
+              <h3 class="faq__q">Does the order of two discounts change what I pay?</h3>
+              <p class="faq__a">The final price is the same either way, because each step multiplies the previous one and multiplication ignores order. What changes is the money the second discount removes: 20% off 200 then 20% off 160 takes 40 then 32, while the same two rates the other way round still total 72. Shops tend to apply the larger percentage first for display reasons, not for the total.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">How should I round a sale price?</h3>
-              <p class="faq__a">Shops usually round to the nearest cent or to a friendly number. This calculator keeps up to six decimals so you can see the exact figure, then round it the way the shop does.</p>
+              <h3 class="faq__q">Should the discount come before or after sales tax?</h3>
+              <p class="faq__a">Before, in almost every tax system. Tax is charged on the price the customer actually pays, so a 10% discount reduces the tax too. Working tax out first and discounting afterwards overstates both the tax and the final price, and the difference shows up on the receipt.</p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">What does a 100% discount mean?</h3>
-              <p class="faq__a">The item is free. The final price is zero and the discount amount equals the original price, which is a useful sanity check on the formula.</p>
+              <h3 class="faq__q">How do I find the original price from a sale price?</h3>
+              <p class="faq__a">Divide by one minus the rate. If something cost 150 after 25% off, then 150 ÷ 0.75 = 200. Dividing by 0.75 feels wrong to most people at first, which is why the reverse direction trips people up more often than the forward one.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">What does a 100% discount mean, and why is 120% rejected?</h3>
+              <p class="faq__a">A 100% discount makes the item free: the money off equals the price and the final figure is zero. Above 100 the shop would be paying you to take the goods, which is a refund rather than a discount, so the field stops at 100.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">How should I round the sale price?</h3>
+              <p class="faq__a">The calculator keeps up to six decimals so the exact figure is visible, for example 62.993 on 89.99 at 30% off. Shops round that to 62.99, and some round to a friendly 62.95 or 63. Round once, at the end, and never round the intermediate discount, or the final figure drifts by a cent or two.</p>
             </div>
               </div>
+            </section>
+
+            <section class="prose" aria-labelledby="see-also-heading">
+              <h2 id="see-also-heading">Other tools for the same sums</h2>
+              <p>For a percentage that is not a price cut, <a href="/everydaytools/tools/percentage-calculator/">the percentage calculator</a> answers the plain question of what a rate is worth on a number.</p>
+              <p>Restaurant bills add a percentage rather than remove one, and <a href="/everydaytools/tools/tip-calculator/">the tip calculator</a> handles that direction and the split between diners.</p>
+              <p>The full set, including the loan and salary tools, is on <a href="/everydaytools/">the EverydayTools home page</a>.</p>
             </section>
           </div>
 

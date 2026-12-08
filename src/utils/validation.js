@@ -31,7 +31,7 @@ export function toNumber(raw, label = 'Value') {
 /** Inclusive range check. */
 export function assertRange(value, label, { min = -Infinity, max = Infinity } = {}) {
   if (value < min || value > max) {
-    throw new ValidationError(`${label} must be between ${formatBound(min)} and ${formatBound(max)}.`);
+    throw new ValidationError(`${label} ${rangePhrase(min, max)}`);
   }
   return value;
 }
@@ -40,6 +40,12 @@ export function assertRange(value, label, { min = -Infinity, max = Infinity } = 
 export function assertInteger(value, label, { min = -Infinity, max = Infinity } = {}) {
   if (!Number.isInteger(value)) throw new ValidationError(`${label} must be a whole number.`);
   return assertRange(value, label, { min, max });
+}
+
+function rangePhrase(min, max) {
+  if (min === -Infinity) return `must be ${formatBound(max)} or less.`;
+  if (max === Infinity) return `must be ${formatBound(min)} or more.`;
+  return `must be between ${formatBound(min)} and ${formatBound(max)}.`;
 }
 
 function formatBound(bound) {
@@ -71,6 +77,7 @@ export function toLocalDate(input, label = 'Date') {
     return { year: input.getFullYear(), month: input.getMonth() + 1, day: input.getDate() };
   }
   if (typeof input === 'string') {
+    if (input.trim() === '') throw new ValidationError(`${label} is required.`);
     const match = DATE_PATTERN.exec(input.trim());
     if (!match) throw new ValidationError(`${label} must be a valid date.`);
     const year = Number(match[1]);
