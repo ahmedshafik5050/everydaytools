@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('everydaytools-theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Age Calculator: Exact Age in Years, Months and Days</title>
+    <meta name="description" content="Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.">
+    <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/age-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Age Calculator: Exact Age in Years, Months and Days">
+    <meta property="og:description" content="Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.">
+    <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/age-calculator/">
+    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Age Calculator: Exact Age in Years, Months and Days">
+    <meta name="twitter:description" content="Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Age Calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "url": "https://ahmedshafik5050.github.io/everydaytools/tools/age-calculator/",
+  "description": "Calculate an exact age between two dates in years, months and days, plus total days lived. Handles leap years and end-of-month birthdays.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/#tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Age Calculator",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/tools/age-calculator/"
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/everydaytools/">
+          <span class="brand__mark" aria-hidden="true">ET</span>
+          <span>EverydayTools</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="site-nav__list" data-nav-list data-collapsed="false">
+            <li><a class="site-nav__link" href="/everydaytools/">Home</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/#tools">All tools</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/about/">About</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+          <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19" y2="19"/><line x1="5" y1="19" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19" y2="5"/></svg></span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="container">
+        <div class="page-header">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/everydaytools/">Home</a></li>
+          <li><a href="/everydaytools/#tools">Tools</a></li>
+          <li aria-current="page">Age Calculator</li>
+        </ol>
+      </nav>
+          <h1 style="margin-top: var(--space-3); font-size: var(--fs-700); letter-spacing: -0.02em;">Age Calculator</h1>
+          <p class="page-header__lead">Get an exact age in years, months and days between any two dates, plus the total number of days.</p>
+        </div>
+
+        <div class="tool-layout">
+          <div class="stack stack--loose">
+            <section class="calculator" aria-labelledby="calculator-heading">
+          <h2 class="calculator__title" id="calculator-heading">Age Calculator</h2>
+          <form data-tool="age" novalidate>
+            <div class="calculator__fields">
+          <div class="field-group">
+            <label class="field__label" for="field-birthDate">Date of birth</label>
+            <input class="field__control" type="date" id="field-birthDate" name="birthDate"  required  aria-describedby="field-birthDate-help">
+            <p class="field__help" id="field-birthDate-help">The date the person was born.</p>
+          </div>
+          <div class="field-group">
+            <label class="field__label" for="field-targetDate">Age at date</label>
+            <input class="field__control" type="date" id="field-targetDate" name="targetDate"  aria-describedby="field-targetDate-help">
+            <p class="field__help" id="field-targetDate-help">Leave this on today, or pick the date you want the age for.</p>
+          </div>
+            </div>
+            <div class="calculator__actions">
+              <button class="btn btn--primary" type="submit">Calculate age</button>
+              <button class="btn btn--secondary" type="reset">Reset</button>
+            </div>
+            <div class="calculator__output" data-output aria-live="polite">
+              <p class="alert alert--error" data-error role="alert" hidden></p>
+              <div class="result" data-result hidden>
+                <p class="result__title">Age</p>
+                <p class="result__headline" data-headline></p>
+                <dl class="result__rows" data-rows></dl>
+                <div data-table></div>
+                <p class="alert alert--info" data-result-note hidden></p>
+                <div class="result__foot">
+                  <button class="btn btn--secondary btn--small" type="button" data-copy>Copy result</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+            <section class="prose" aria-labelledby="about-tool-heading">
+              <h2 id="about-tool-heading">How the age calculator works</h2>
+              <p>A calendar age is not a single division. People count age in whole years, then the leftover months, then the leftover days, and the leftovers depend on how long the months in between happen to be. This calculator does that comparison properly: it compares the year, month and day of both dates and borrows days from the previous month when the day number of the target date is smaller than the day of birth.</p>
+            <p>That borrowing is what keeps February birthdays sensible. Someone born on 31 January reaching 28 February has not yet completed a full month, so the answer reads 0 months and 28 days rather than a rounded month. Leap days are handled the same way, including people born on 29 February, who get their exact count rather than a guess.</p>
+            <p>The total days figure comes from the calendar dates themselves, not from subtracting clock timestamps, so daylight saving changes cannot shift the answer by a day. Use it for forms, visa and school cut-off checks, anniversary planning, or any place that asks how old someone is on a specific date rather than today.</p>
+            </section>
+
+            <section class="prose" aria-labelledby="how-to-heading">
+              <h2 id="how-to-heading">How to use it</h2>
+              <ol class="steps">
+                <li><strong>Pick the date of birth.</strong> Use the date field, which accepts a typed date or the browser picker. Impossible dates such as 30 February are rejected.</li>
+            <li><strong>Choose the date to measure to.</strong> Leave it empty for today, or set a future date to see an age at a deadline, exam date or event.</li>
+            <li><strong>Press Calculate age.</strong> The panel shows years, months and days, the total days lived, and the total whole months.</li>
+            <li><strong>Read the result carefully.</strong> Years, months and days are all whole numbers that add up to the gap between the two dates. The total days figure is the plain day count.</li>
+              </ol>
+            </section>
+
+            <section class="prose" aria-labelledby="formula-heading">
+              <h2 id="formula-heading">The formula</h2>
+              <p><strong>Calendar age</strong></p>
+            <code class="formula">years = target.year - birth.year, then adjust months and days, borrowing from the previous month when the day of the month is smaller</code>
+            <p><strong>Total days lived</strong></p>
+            <code class="formula">days between the two local calendar dates</code>
+            </section>
+
+            <section aria-labelledby="example-heading">
+              <h2 id="example-heading" class="section__title">Worked example</h2>
+              <div class="example" style="margin-top: var(--space-3);">
+                <p>Born on 1 January 2000, measured on 1 January 2025.</p>
+            <p>The years match exactly, so the age is 25 years, 0 months and 0 days.</p>
+            <p>The day count between those two dates is 9132 days, including the leap days of 2000, 2004, 2008, 2012, 2016, 2020 and 2024.</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="faq-heading">
+              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+              <div class="faq" style="margin-top: var(--space-3);">
+                <div class="faq__item">
+              <h3 class="faq__q">What happens for a 29 February birthday?</h3>
+              <p class="faq__a">The count is exact rather than rounded to 28 February. Someone born on 29 February 2000 measured on 28 February 2025 is 24 years, 11 months and 30 days, because the full year is only complete on 1 March in a non-leap year.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Why not just divide total days by 365?</h3>
+              <p class="faq__a">Because a year is 365 or 366 days and months run from 28 to 31 days, so a division drifts by weeks over a lifetime. Comparing calendar components is the only way to get the years, months and days a form expects.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Which timezone is used?</h3>
+              <p class="faq__a">The dates you type are read as plain calendar dates in your own timezone. Nothing is converted to UTC, so the answer does not change when clocks move.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Can I calculate an age in the future?</h3>
+              <p class="faq__a">Yes. Set the target date ahead of today to see an age at that date, which is useful for deadlines, cut-off rules and event planning. A target date before the date of birth is rejected.</p>
+            </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="related-heading">
+              <h2 class="card__title" id="related-heading" style="font-size: var(--fs-400);">Related tools</h2>
+              <ul class="related" style="margin-top: var(--space-2);">
+                <li><a href="/everydaytools/tools/percentage-calculator/">Percentage Calculator<span>Enter a value and a percentage to get the exact part that percentage represents.</span></a></li>
+            <li><a href="/everydaytools/tools/salary-calculator/">Salary Calculator<span>Estimate net pay from a gross salary using a single tax rate and your own deductions.</span></a></li>
+            <li><a href="/everydaytools/tools/word-counter/">Word Counter<span>Paste any text to count words, characters, sentences and paragraphs as you type.</span></a></li>
+              </ul>
+            </section>
+            <section class="card">
+              <h2 class="card__title" style="font-size: var(--fs-400);">Private by design</h2>
+              <p class="card__text" style="margin-top: var(--space-2);">
+                The calculation runs in your browser. Nothing you type is sent to a server, stored or shared.
+              </p>
+            </section>
+          </aside>
+        </div>
+        
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <p class="brand"><span class="brand__mark" aria-hidden="true">ET</span><span>EverydayTools</span></p>
+            <p style="margin-top: var(--space-3); max-width: 24rem;">
+              Free calculators for everyday sums. Everything runs in your browser, with no account and no charge.
+            </p>
+          </div>
+          <div>
+            <h2>Tools</h2>
+            <ul>
+            <li><a href="/everydaytools/tools/percentage-calculator/">Percentage Calculator</a></li>
+            <li><a href="/everydaytools/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/everydaytools/tools/discount-calculator/">Discount Calculator</a></li>
+            <li><a href="/everydaytools/tools/salary-calculator/">Salary Calculator</a></li>
+            <li><a href="/everydaytools/tools/tip-calculator/">Tip Calculator</a></li>
+            <li><a href="/everydaytools/tools/word-counter/">Word Counter</a></li>
+            <li><a href="/everydaytools/tools/loan-calculator/">Loan Calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Site</h2>
+            <ul>
+              <li><a href="/everydaytools/about/">About</a></li>
+              <li><a href="/everydaytools/contact/">Contact</a></li>
+              <li><a href="/everydaytools/privacy-policy/">Privacy policy</a></li>
+              <li><a href="/everydaytools/terms-of-use/">Terms of use</a></li>
+              <li><a href="/everydaytools/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 EverydayTools. Free to use, no account needed.</p>
+          <p>Results are estimates. Check anything that affects money or a deadline.</p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/ui/age.js"></script>
+  </body>
+</html>

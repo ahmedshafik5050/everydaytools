@@ -1,0 +1,189 @@
+import { TOOL_BY_SLUG } from '../data/tools.js';
+import { href } from '../data/site-paths.js';
+import { renderBreadcrumb } from '../components/breadcrumb.js';
+
+function renderField(field) {
+  const id = `field-${field.id}`;
+  const help = field.help ? `<p class="field__help" id="${id}-help">${field.help}</p>` : '';
+  const describedBy = field.help ? ` aria-describedby="${id}-help"` : '';
+  const required = field.optional ? '' : ' required';
+
+  if (field.type === 'select') {
+    const options = field.options
+      .map(
+        (option) =>
+          `<option value="${option}"${option === field.value ? ' selected' : ''}>${option}</option>`,
+      )
+      .join('');
+    return `<div class="field-group">
+            <label class="field__label" for="${id}">${field.label}</label>
+            <select class="field__control" id="${id}" name="${field.id}"${describedBy}>${options}</select>
+            ${help}
+          </div>`;
+  }
+
+  if (field.type === 'textarea') {
+    return `<div class="field-group">
+            <label class="field__label" for="${id}">${field.label}</label>
+            <textarea class="field__control" id="${id}" name="${field.id}" rows="${field.rows || 10}" placeholder="${field.placeholder || ''}"${describedBy}></textarea>
+            ${help}
+          </div>`;
+  }
+
+  const attrs = [
+    `type="${field.type}"`,
+    `id="${id}"`,
+    `name="${field.id}"`,
+    field.placeholder ? `placeholder="${field.placeholder}"` : '',
+    field.value !== undefined ? `value="${field.value}"` : '',
+    field.step ? `step="${field.step}"` : '',
+    field.min !== undefined ? `min="${field.min}"` : '',
+    field.max !== undefined ? `max="${field.max}"` : '',
+    field.inputmode ? `inputmode="${field.inputmode}"` : '',
+    required,
+    describedBy,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return `<div class="field-group">
+            <label class="field__label" for="${id}">${field.label}</label>
+            <input class="field__control" ${attrs}>
+            ${help}
+          </div>`;
+}
+
+function renderCalculator(tool) {
+  const fields = tool.fields.map(renderField).join('\n          ');
+  const single = tool.fields.length === 1 ? ' calculator__fields--single' : '';
+
+  return `<section class="calculator" aria-labelledby="calculator-heading">
+          <h2 class="calculator__title" id="calculator-heading">${tool.name}</h2>
+          <form data-tool="${tool.id}" novalidate>
+            <div class="calculator__fields${single}">
+          ${fields}
+            </div>
+            <div class="calculator__actions">
+              <button class="btn btn--primary" type="submit">${tool.submitLabel}</button>
+              <button class="btn btn--secondary" type="reset">Reset</button>
+            </div>
+            <div class="calculator__output" data-output aria-live="polite">
+              <p class="alert alert--error" data-error role="alert" hidden></p>
+              <div class="result" data-result hidden>
+                <p class="result__title">${tool.resultTitle}</p>
+                <p class="result__headline" data-headline></p>
+                <dl class="result__rows" data-rows></dl>
+                <div data-table></div>
+                <p class="alert alert--info" data-result-note hidden></p>
+                <div class="result__foot">
+                  <button class="btn btn--secondary btn--small" type="button" data-copy>Copy result</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>`;
+}
+
+export function renderToolPage(tool) {
+  const explanation = tool.explanation.map((paragraph) => `<p>${paragraph}</p>`).join('\n            ');
+
+  const steps = tool.howTo
+    .map((step) => `<li><strong>${step.title}.</strong> ${step.text}</li>`)
+    .join('\n            ');
+
+  const formulas = tool.formulas
+    .map(
+      (formula) =>
+        `<p><strong>${formula.label}</strong></p>\n            <code class="formula">${formula.text}</code>`,
+    )
+    .join('\n            ');
+
+  const example = tool.example.lines.map((line) => `<p>${line}</p>`).join('\n            ');
+
+  const faqs = tool.faqs
+    .map(
+      (item) => `<div class="faq__item">
+              <h3 class="faq__q">${item.q}</h3>
+              <p class="faq__a">${item.a}</p>
+            </div>`,
+    )
+    .join('\n            ');
+
+  const notes = tool.notes.length
+    ? `<p class="alert alert--info" style="margin-top: var(--space-4);">${tool.notes.join(' ')}</p>`
+    : '';
+
+  const related = tool.related
+    .map((slug) => {
+      const other = TOOL_BY_SLUG[slug];
+      return `<li><a href="${href(`tools/${other.slug}/`)}">${other.name}<span>${other.lead}</span></a></li>`;
+    })
+    .join('\n            ');
+
+  return `<main id="main">
+      <div class="container">
+        <div class="page-header">
+          ${renderBreadcrumb([
+            { name: 'Home', path: '/' },
+            { name: 'Tools', path: '/#tools' },
+            { name: tool.name, path: `/tools/${tool.slug}/` },
+          ])}
+          <h1 style="margin-top: var(--space-3); font-size: var(--fs-700); letter-spacing: -0.02em;">${tool.h1}</h1>
+          <p class="page-header__lead">${tool.lead}</p>
+        </div>
+
+        <div class="tool-layout">
+          <div class="stack stack--loose">
+            ${renderCalculator(tool)}
+
+            <section class="prose" aria-labelledby="about-tool-heading">
+              <h2 id="about-tool-heading">How the ${tool.name.toLowerCase()} works</h2>
+              ${explanation}
+            </section>
+
+            <section class="prose" aria-labelledby="how-to-heading">
+              <h2 id="how-to-heading">How to use it</h2>
+              <ol class="steps">
+                ${steps}
+              </ol>
+            </section>
+
+            <section class="prose" aria-labelledby="formula-heading">
+              <h2 id="formula-heading">The formula</h2>
+              ${formulas}
+            </section>
+
+            <section aria-labelledby="example-heading">
+              <h2 id="example-heading" class="section__title">${tool.example.title}</h2>
+              <div class="example" style="margin-top: var(--space-3);">
+                ${example}
+              </div>
+            </section>
+
+            <section aria-labelledby="faq-heading">
+              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+              <div class="faq" style="margin-top: var(--space-3);">
+                ${faqs}
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="related-heading">
+              <h2 class="card__title" id="related-heading" style="font-size: var(--fs-400);">Related tools</h2>
+              <ul class="related" style="margin-top: var(--space-2);">
+                ${related}
+              </ul>
+            </section>
+            <section class="card">
+              <h2 class="card__title" style="font-size: var(--fs-400);">Private by design</h2>
+              <p class="card__text" style="margin-top: var(--space-2);">
+                The calculation runs in your browser. Nothing you type is sent to a server, stored or shared.
+              </p>
+            </section>
+          </aside>
+        </div>
+        ${notes}
+      </div>
+    </main>`;
+}

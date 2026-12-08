@@ -1,0 +1,20 @@
+{
+  "name": "everydaytools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free online calculators and everyday tools that run entirely in the browser.",
+  "scripts": {
+    "generate": "node scripts/generate-pages.mjs",
+    "dev": "npm run generate && vite",
+    "build": "npm run generate && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedshafik5050.github.io/everydaytools/sitemap.xml

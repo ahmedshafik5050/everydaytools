@@ -1,0 +1,4 @@
+# ads.txt
+# Intentionally empty: this site shows no advertising and has no AdSense
+# publisher ID yet. Add the real line from Google only after an AdSense
+# account exists.

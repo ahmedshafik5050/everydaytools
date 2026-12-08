@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('everydaytools-theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Loan Calculator: Monthly Payment, Total Interest</title>
+    <meta name="description" content="Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.">
+    <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/loan-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Loan Calculator: Monthly Payment, Total Interest">
+    <meta property="og:description" content="Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.">
+    <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/loan-calculator/">
+    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Loan Calculator: Monthly Payment, Total Interest">
+    <meta name="twitter:description" content="Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Loan Calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "url": "https://ahmedshafik5050.github.io/everydaytools/tools/loan-calculator/",
+  "description": "Calculate the monthly payment, total repayment and total interest on a fixed-rate loan, with a year-by-year breakdown of the balance.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/#tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Loan Calculator",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/tools/loan-calculator/"
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/everydaytools/">
+          <span class="brand__mark" aria-hidden="true">ET</span>
+          <span>EverydayTools</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="site-nav__list" data-nav-list data-collapsed="false">
+            <li><a class="site-nav__link" href="/everydaytools/">Home</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/#tools">All tools</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/about/">About</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+          <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19" y2="19"/><line x1="5" y1="19" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19" y2="5"/></svg></span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="container">
+        <div class="page-header">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/everydaytools/">Home</a></li>
+          <li><a href="/everydaytools/#tools">Tools</a></li>
+          <li aria-current="page">Loan Calculator</li>
+        </ol>
+      </nav>
+          <h1 style="margin-top: var(--space-3); font-size: var(--fs-700); letter-spacing: -0.02em;">Loan Calculator</h1>
+          <p class="page-header__lead">See the monthly payment and the real cost of a fixed-rate loan before you sign.</p>
+        </div>
+
+        <div class="tool-layout">
+          <div class="stack stack--loose">
+            <section class="calculator" aria-labelledby="calculator-heading">
+          <h2 class="calculator__title" id="calculator-heading">Loan Calculator</h2>
+          <form data-tool="loan" novalidate>
+            <div class="calculator__fields">
+          <div class="field-group">
+            <label class="field__label" for="field-principal">Loan amount</label>
+            <input class="field__control" type="number" id="field-principal" name="principal" placeholder="12000" step="any" min="0" inputmode="decimal"  required  aria-describedby="field-principal-help">
+            <p class="field__help" id="field-principal-help">The amount borrowed, before interest.</p>
+          </div>
+          <div class="field-group">
+            <label class="field__label" for="field-annualRate">Annual interest rate (%)</label>
+            <input class="field__control" type="number" id="field-annualRate" name="annualRate" placeholder="12" value="12" step="any" min="0" max="100" inputmode="decimal"  required  aria-describedby="field-annualRate-help">
+            <p class="field__help" id="field-annualRate-help">The yearly rate on the balance. Use 0 for an interest-free loan.</p>
+          </div>
+          <div class="field-group">
+            <label class="field__label" for="field-years">Term (years)</label>
+            <input class="field__control" type="number" id="field-years" name="years" placeholder="1" value="1" step="1" min="1" max="50" inputmode="numeric"  required  aria-describedby="field-years-help">
+            <p class="field__help" id="field-years-help">Whole years, from 1 to 50.</p>
+          </div>
+            </div>
+            <div class="calculator__actions">
+              <button class="btn btn--primary" type="submit">Calculate loan</button>
+              <button class="btn btn--secondary" type="reset">Reset</button>
+            </div>
+            <div class="calculator__output" data-output aria-live="polite">
+              <p class="alert alert--error" data-error role="alert" hidden></p>
+              <div class="result" data-result hidden>
+                <p class="result__title">Monthly payment</p>
+                <p class="result__headline" data-headline></p>
+                <dl class="result__rows" data-rows></dl>
+                <div data-table></div>
+                <p class="alert alert--info" data-result-note hidden></p>
+                <div class="result__foot">
+                  <button class="btn btn--secondary btn--small" type="button" data-copy>Copy result</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+            <section class="prose" aria-labelledby="about-tool-heading">
+              <h2 id="about-tool-heading">How the loan calculator works</h2>
+              <p>A fixed-rate loan with equal payments works by charging interest on whatever balance is left, then using the rest of the payment to reduce that balance. Early payments are mostly interest because the balance is large; later payments are mostly principal. The standard formula solves for the payment that clears the balance exactly after the last month, which is why a loan with any interest costs more in total than the amount borrowed.</p>
+            <p>This calculator uses the textbook amortisation formula with a constant monthly rate, and it shows the monthly payment, the total repaid over the term and the total interest. A year-by-year table breaks the same numbers down so you can see how much of each year goes to interest and how quickly the balance falls. That table is often the most useful part: it shows why paying a little extra early saves more than paying the same amount later.</p>
+            <p>What the calculation leaves out matters too. Arrangement fees, insurance, late payment charges and any rate that changes during the term are all outside it, and so is the effect of making overpayments. Treat the output as a clean model of the loan itself, then ask the lender for the total cost of credit, which is the figure that includes the fees this page cannot see.</p>
+            </section>
+
+            <section class="prose" aria-labelledby="how-to-heading">
+              <h2 id="how-to-heading">How to use it</h2>
+              <ol class="steps">
+                <li><strong>Enter the amount borrowed.</strong> Use the principal, not the total you expect to repay. Any positive amount is accepted.</li>
+            <li><strong>Add the annual rate.</strong> Type the yearly interest rate as a percentage. Enter 0 to model an interest-free loan.</li>
+            <li><strong>Set the term in whole years.</strong> From 1 to 50 years. The tool converts it to months internally, so a 3 year term means 36 payments.</li>
+            <li><strong>Press Calculate loan.</strong> You get the monthly payment, the total repayment and the total interest, plus a year-by-year table of the balance.</li>
+              </ol>
+            </section>
+
+            <section class="prose" aria-labelledby="formula-heading">
+              <h2 id="formula-heading">The formula</h2>
+              <p><strong>Monthly rate</strong></p>
+            <code class="formula">r = annual rate ÷ 1200</code>
+            <p><strong>Number of payments</strong></p>
+            <code class="formula">n = years × 12</code>
+            <p><strong>Monthly payment</strong></p>
+            <code class="formula">payment = principal × r ÷ (1 − (1 + r) to the power of −n), and payment = principal ÷ n when the rate is 0</code>
+            <p><strong>Total interest</strong></p>
+            <code class="formula">total interest = payment × n − principal</code>
+            </section>
+
+            <section aria-labelledby="example-heading">
+              <h2 id="example-heading" class="section__title">Worked example</h2>
+              <div class="example" style="margin-top: var(--space-3);">
+                <p>A 12000 loan over one year at 0% costs 1000 a month, with no interest at all.</p>
+            <p>The same 12000 at 12% a year costs about 1066.19 a month, which is 12794.28 over the year.</p>
+            <p>The difference, about 794.28, is the total interest on the loan.</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="faq-heading">
+              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+              <div class="faq" style="margin-top: var(--space-3);">
+                <div class="faq__item">
+              <h3 class="faq__q">What does amortisation mean?</h3>
+              <p class="faq__a">It is the schedule that splits each payment into interest and principal. Interest is charged on the remaining balance, so the principal portion grows over the term while the payment stays the same.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Are fees or insurance included?</h3>
+              <p class="faq__a">No. Only the principal, the annual rate and the term are modelled. Arrangement fees, insurance and penalties are separate costs, and the total cost of credit from the lender is the figure that includes them.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Why is the monthly payment not just the loan divided by the months?</h3>
+              <p class="faq__a">That would be true only at 0% interest. With interest, the lender charges on the outstanding balance every month, so the payment has to be higher to clear the loan within the term.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Can I model a variable rate?</h3>
+              <p class="faq__a">Not directly. The tool assumes one fixed rate for the whole term. For a rate that changes, run the calculation again at each new rate for the remaining balance and term.</p>
+            </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="related-heading">
+              <h2 class="card__title" id="related-heading" style="font-size: var(--fs-400);">Related tools</h2>
+              <ul class="related" style="margin-top: var(--space-2);">
+                <li><a href="/everydaytools/tools/salary-calculator/">Salary Calculator<span>Estimate net pay from a gross salary using a single tax rate and your own deductions.</span></a></li>
+            <li><a href="/everydaytools/tools/percentage-calculator/">Percentage Calculator<span>Enter a value and a percentage to get the exact part that percentage represents.</span></a></li>
+            <li><a href="/everydaytools/tools/discount-calculator/">Discount Calculator<span>Turn a percentage off into the exact amount saved and the price you actually pay.</span></a></li>
+              </ul>
+            </section>
+            <section class="card">
+              <h2 class="card__title" style="font-size: var(--fs-400);">Private by design</h2>
+              <p class="card__text" style="margin-top: var(--space-2);">
+                The calculation runs in your browser. Nothing you type is sent to a server, stored or shared.
+              </p>
+            </section>
+          </aside>
+        </div>
+        <p class="alert alert--info" style="margin-top: var(--space-4);">Assumes a fixed interest rate and equal monthly payments. Bank fees, insurance and early repayment rules are not included.</p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <p class="brand"><span class="brand__mark" aria-hidden="true">ET</span><span>EverydayTools</span></p>
+            <p style="margin-top: var(--space-3); max-width: 24rem;">
+              Free calculators for everyday sums. Everything runs in your browser, with no account and no charge.
+            </p>
+          </div>
+          <div>
+            <h2>Tools</h2>
+            <ul>
+            <li><a href="/everydaytools/tools/percentage-calculator/">Percentage Calculator</a></li>
+            <li><a href="/everydaytools/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/everydaytools/tools/discount-calculator/">Discount Calculator</a></li>
+            <li><a href="/everydaytools/tools/salary-calculator/">Salary Calculator</a></li>
+            <li><a href="/everydaytools/tools/tip-calculator/">Tip Calculator</a></li>
+            <li><a href="/everydaytools/tools/word-counter/">Word Counter</a></li>
+            <li><a href="/everydaytools/tools/loan-calculator/">Loan Calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Site</h2>
+            <ul>
+              <li><a href="/everydaytools/about/">About</a></li>
+              <li><a href="/everydaytools/contact/">Contact</a></li>
+              <li><a href="/everydaytools/privacy-policy/">Privacy policy</a></li>
+              <li><a href="/everydaytools/terms-of-use/">Terms of use</a></li>
+              <li><a href="/everydaytools/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 EverydayTools. Free to use, no account needed.</p>
+          <p>Results are estimates. Check anything that affects money or a deadline.</p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/ui/loan.js"></script>
+  </body>
+</html>

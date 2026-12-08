@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('everydaytools-theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Disclaimer | EverydayTools</title>
+    <meta name="description" content="The limits of each EverydayTools calculator, and why the results are estimates rather than professional advice.">
+    <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/disclaimer/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Disclaimer | EverydayTools">
+    <meta property="og:description" content="The limits of each EverydayTools calculator, and why the results are estimates rather than professional advice.">
+    <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/disclaimer/">
+    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Disclaimer | EverydayTools">
+    <meta name="twitter:description" content="The limits of each EverydayTools calculator, and why the results are estimates rather than professional advice.">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/everydaytools/">
+          <span class="brand__mark" aria-hidden="true">ET</span>
+          <span>EverydayTools</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="site-nav__list" data-nav-list data-collapsed="false">
+            <li><a class="site-nav__link" href="/everydaytools/">Home</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/#tools">All tools</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/about/">About</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+          <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19" y2="19"/><line x1="5" y1="19" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19" y2="5"/></svg></span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="container container--prose">
+        <div class="page-header">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/everydaytools/">Home</a></li>
+          <li aria-current="page">Disclaimer</li>
+        </ol>
+      </nav>
+          <h1 style="margin-top: var(--space-3); font-size: var(--fs-700); letter-spacing: -0.02em;">Disclaimer</h1>
+          <p class="page-header__lead">What each calculator can and cannot tell you.</p>
+        </div>
+        <div class="prose stack">
+          <section>
+            <h2>Estimates, not advice</h2>
+            <p>Every tool on this site performs arithmetic on the numbers you give it. None of them knows your circumstances, and none of them provides financial, tax, legal or medical advice.</p>
+            <p>For a decision that matters, use the result as a first estimate and confirm it with a qualified professional or with the organisation that will act on the figure.</p>
+          </section>
+          <section>
+            <h2>Tool by tool</h2>
+            <p>The percentage and discount calculators are exact arithmetic on the numbers entered. They do not know about local tax rules, rounding conventions or shop policies.</p>
+            <p>The salary calculator applies a single flat tax rate that you supply. It does not apply any country tax bands, allowances or social insurance rates, so its net figure is an estimate only.</p>
+            <p>The loan calculator assumes one fixed interest rate and equal monthly payments. Arrangement fees, insurance, late charges and early repayment rules are not included, and the total cost of credit quoted by a lender will usually be higher.</p>
+            <p>The age calculator uses the calendar conventions described on its own page. Where a birth date falls on 29 February, the exact day count is reported rather than a rounded one.</p>
+            <p>The word counter counts by the rules printed on its page, including the rule that sentences are counted from end punctuation only.</p>
+            <p>The tip calculator does no more than apply a percentage and divide. Tipping conventions differ between places and are yours to judge.</p>
+          </section>
+          <section>
+            <h2>No affiliation</h2>
+            <p>EverydayTools is independent. It is not connected to any bank, lender, employer, tax authority or restaurant, and a result here is not a quote or an offer from any of them.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <p class="brand"><span class="brand__mark" aria-hidden="true">ET</span><span>EverydayTools</span></p>
+            <p style="margin-top: var(--space-3); max-width: 24rem;">
+              Free calculators for everyday sums. Everything runs in your browser, with no account and no charge.
+            </p>
+          </div>
+          <div>
+            <h2>Tools</h2>
+            <ul>
+            <li><a href="/everydaytools/tools/percentage-calculator/">Percentage Calculator</a></li>
+            <li><a href="/everydaytools/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/everydaytools/tools/discount-calculator/">Discount Calculator</a></li>
+            <li><a href="/everydaytools/tools/salary-calculator/">Salary Calculator</a></li>
+            <li><a href="/everydaytools/tools/tip-calculator/">Tip Calculator</a></li>
+            <li><a href="/everydaytools/tools/word-counter/">Word Counter</a></li>
+            <li><a href="/everydaytools/tools/loan-calculator/">Loan Calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Site</h2>
+            <ul>
+              <li><a href="/everydaytools/about/">About</a></li>
+              <li><a href="/everydaytools/contact/">Contact</a></li>
+              <li><a href="/everydaytools/privacy-policy/">Privacy policy</a></li>
+              <li><a href="/everydaytools/terms-of-use/">Terms of use</a></li>
+              <li><a href="/everydaytools/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 EverydayTools. Free to use, no account needed.</p>
+          <p>Results are estimates. Check anything that affects money or a deadline.</p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

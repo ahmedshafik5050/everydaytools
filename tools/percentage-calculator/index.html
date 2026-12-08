@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('everydaytools-theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Percentage Calculator: What Is X Percent of Y?</title>
+    <meta name="description" content="Find any percentage of a number in one step. Enter a value and a percentage to get an exact result, with the formula and worked examples.">
+    <link rel="canonical" href="https://ahmedshafik5050.github.io/everydaytools/tools/percentage-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Percentage Calculator: What Is X Percent of Y?">
+    <meta property="og:description" content="Find any percentage of a number in one step. Enter a value and a percentage to get an exact result, with the formula and worked examples.">
+    <meta property="og:url" content="https://ahmedshafik5050.github.io/everydaytools/tools/percentage-calculator/">
+    <meta property="og:image" content="/everydaytools/images/og-image.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Percentage Calculator: What Is X Percent of Y?">
+    <meta name="twitter:description" content="Find any percentage of a number in one step. Enter a value and a percentage to get an exact result, with the formula and worked examples.">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Percentage Calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "url": "https://ahmedshafik5050.github.io/everydaytools/tools/percentage-calculator/",
+  "description": "Find any percentage of a number in one step. Enter a value and a percentage to get an exact result, with the formula and worked examples.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EverydayTools",
+    "url": "https://ahmedshafik5050.github.io/everydaytools/"
+  }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/#tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Percentage Calculator",
+      "item": "https://ahmedshafik5050.github.io/everydaytools/tools/percentage-calculator/"
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/everydaytools/">
+          <span class="brand__mark" aria-hidden="true">ET</span>
+          <span>EverydayTools</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="site-nav__list" data-nav-list data-collapsed="false">
+            <li><a class="site-nav__link" href="/everydaytools/">Home</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/#tools">All tools</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/about/">About</a></li>
+            <li><a class="site-nav__link" href="/everydaytools/contact/">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+          <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19" y2="19"/><line x1="5" y1="19" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19" y2="5"/></svg></span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="container">
+        <div class="page-header">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/everydaytools/">Home</a></li>
+          <li><a href="/everydaytools/#tools">Tools</a></li>
+          <li aria-current="page">Percentage Calculator</li>
+        </ol>
+      </nav>
+          <h1 style="margin-top: var(--space-3); font-size: var(--fs-700); letter-spacing: -0.02em;">Percentage Calculator</h1>
+          <p class="page-header__lead">Enter a value and a percentage to get the exact part that percentage represents.</p>
+        </div>
+
+        <div class="tool-layout">
+          <div class="stack stack--loose">
+            <section class="calculator" aria-labelledby="calculator-heading">
+          <h2 class="calculator__title" id="calculator-heading">Percentage Calculator</h2>
+          <form data-tool="percentage" novalidate>
+            <div class="calculator__fields">
+          <div class="field-group">
+            <label class="field__label" for="field-value">Value</label>
+            <input class="field__control" type="number" id="field-value" name="value" placeholder="250" step="any" min="0" inputmode="decimal"  required  aria-describedby="field-value-help">
+            <p class="field__help" id="field-value-help">The number you are taking a percentage of.</p>
+          </div>
+          <div class="field-group">
+            <label class="field__label" for="field-percentage">Percentage (%)</label>
+            <input class="field__control" type="number" id="field-percentage" name="percentage" placeholder="20" step="any" min="0" max="100000" inputmode="decimal"  required  aria-describedby="field-percentage-help">
+            <p class="field__help" id="field-percentage-help">Any value from 0 to 100000.</p>
+          </div>
+            </div>
+            <div class="calculator__actions">
+              <button class="btn btn--primary" type="submit">Calculate percentage</button>
+              <button class="btn btn--secondary" type="reset">Reset</button>
+            </div>
+            <div class="calculator__output" data-output aria-live="polite">
+              <p class="alert alert--error" data-error role="alert" hidden></p>
+              <div class="result" data-result hidden>
+                <p class="result__title">Result</p>
+                <p class="result__headline" data-headline></p>
+                <dl class="result__rows" data-rows></dl>
+                <div data-table></div>
+                <p class="alert alert--info" data-result-note hidden></p>
+                <div class="result__foot">
+                  <button class="btn btn--secondary btn--small" type="button" data-copy>Copy result</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+            <section class="prose" aria-labelledby="about-tool-heading">
+              <h2 id="about-tool-heading">How the percentage calculator works</h2>
+              <p>A percentage expresses a number as a share of one hundred. Twenty percent of 250 means twenty hundredths of 250, which is 50. This calculator answers that one question directly: what is this percentage of this value. It is the sum you need for sales tax, a pay rise, a commission, an exam score, a deposit or a savings target, and it behaves the same in every currency because the percentage simply scales whatever number you give it.</p>
+            <p>Most percentage mistakes come from losing track of the base. Ten percent of a small amount is not ten percent of a large one, and a 20% cut followed by a 20% rise does not put you back where you started. The form asks for the base value in its own field so the starting number stays in view while you type.</p>
+            <p>Results are shown with up to six decimal places, so fractions of a cent stay visible instead of disappearing behind rounding. If you need a currency amount, round the displayed figure to the cents you actually use. Nothing you type is sent anywhere: the calculation runs in your browser as you use the page.</p>
+            </section>
+
+            <section class="prose" aria-labelledby="how-to-heading">
+              <h2 id="how-to-heading">How to use it</h2>
+              <ol class="steps">
+                <li><strong>Enter the base value.</strong> Type the full number you are taking a percentage of, such as a price, a salary or a total score. The value cannot be negative.</li>
+            <li><strong>Enter the percentage.</strong> Type the percentage without the percent sign. Values above 100 are allowed, which is useful for growth figures such as 150%.</li>
+            <li><strong>Press Calculate percentage.</strong> The result panel shows the answer with the inputs it used, so you can check the arithmetic at a glance.</li>
+            <li><strong>Copy the result.</strong> Use the Copy result button to put the exact figure on your clipboard, or Reset to clear both fields and start again.</li>
+              </ol>
+            </section>
+
+            <section class="prose" aria-labelledby="formula-heading">
+              <h2 id="formula-heading">The formula</h2>
+              <p><strong>Percentage of a value</strong></p>
+            <code class="formula">result = value × percentage ÷ 100</code>
+            </section>
+
+            <section aria-labelledby="example-heading">
+              <h2 id="example-heading" class="section__title">Worked example</h2>
+              <div class="example" style="margin-top: var(--space-3);">
+                <p>You want to know what 20% of 250 is.</p>
+            <p>Multiply 250 by 20 to get 5000, then divide by 100. The result is 50.</p>
+            <p>Read the other way round, 50 is one fifth of 250, and one fifth is 20%.</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="faq-heading">
+              <h2 id="faq-heading" class="section__title">Questions about this tool</h2>
+              <div class="faq" style="margin-top: var(--space-3);">
+                <div class="faq__item">
+              <h3 class="faq__q">Can I enter decimals?</h3>
+              <p class="faq__a">Yes. Both fields accept decimals, so 12.5% of 89.99 works exactly as you would expect. The result keeps up to six decimal places.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Can the percentage be more than 100?</h3>
+              <p class="faq__a">Yes, up to 100000. That covers growth figures like 150% of a target or 250% of a baseline. A negative value or a negative base is rejected, because this tool answers the plain "percentage of a number" question.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">How is the answer rounded?</h3>
+              <p class="faq__a">The calculation rounds to six decimal places, which removes floating point noise without hiding a real fraction. Currency amounts are yours to round to the cents you use.</p>
+            </div>
+            <div class="faq__item">
+              <h3 class="faq__q">Does the page send my numbers anywhere?</h3>
+              <p class="faq__a">No. The calculator is plain JavaScript running in your browser. There is no server call, no account and no tracking of what you type.</p>
+            </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="related-heading">
+              <h2 class="card__title" id="related-heading" style="font-size: var(--fs-400);">Related tools</h2>
+              <ul class="related" style="margin-top: var(--space-2);">
+                <li><a href="/everydaytools/tools/discount-calculator/">Discount Calculator<span>Turn a percentage off into the exact amount saved and the price you actually pay.</span></a></li>
+            <li><a href="/everydaytools/tools/tip-calculator/">Tip Calculator<span>Get the tip, the total and a fair share for everyone at the table.</span></a></li>
+            <li><a href="/everydaytools/tools/loan-calculator/">Loan Calculator<span>See the monthly payment and the real cost of a fixed-rate loan before you sign.</span></a></li>
+              </ul>
+            </section>
+            <section class="card">
+              <h2 class="card__title" style="font-size: var(--fs-400);">Private by design</h2>
+              <p class="card__text" style="margin-top: var(--space-2);">
+                The calculation runs in your browser. Nothing you type is sent to a server, stored or shared.
+              </p>
+            </section>
+          </aside>
+        </div>
+        
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <p class="brand"><span class="brand__mark" aria-hidden="true">ET</span><span>EverydayTools</span></p>
+            <p style="margin-top: var(--space-3); max-width: 24rem;">
+              Free calculators for everyday sums. Everything runs in your browser, with no account and no charge.
+            </p>
+          </div>
+          <div>
+            <h2>Tools</h2>
+            <ul>
+            <li><a href="/everydaytools/tools/percentage-calculator/">Percentage Calculator</a></li>
+            <li><a href="/everydaytools/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/everydaytools/tools/discount-calculator/">Discount Calculator</a></li>
+            <li><a href="/everydaytools/tools/salary-calculator/">Salary Calculator</a></li>
+            <li><a href="/everydaytools/tools/tip-calculator/">Tip Calculator</a></li>
+            <li><a href="/everydaytools/tools/word-counter/">Word Counter</a></li>
+            <li><a href="/everydaytools/tools/loan-calculator/">Loan Calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Site</h2>
+            <ul>
+              <li><a href="/everydaytools/about/">About</a></li>
+              <li><a href="/everydaytools/contact/">Contact</a></li>
+              <li><a href="/everydaytools/privacy-policy/">Privacy policy</a></li>
+              <li><a href="/everydaytools/terms-of-use/">Terms of use</a></li>
+              <li><a href="/everydaytools/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>&copy; 2026 EverydayTools. Free to use, no account needed.</p>
+          <p>Results are estimates. Check anything that affects money or a deadline.</p>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/ui/percentage.js"></script>
+  </body>
+</html>
