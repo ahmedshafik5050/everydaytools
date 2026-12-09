@@ -33,6 +33,9 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Check content
+        run: npm run check:content
+
       - name: Build
         env:
           SITE_URL: https://ahmedshafik5050.github.io/everydaytools

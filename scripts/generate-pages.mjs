@@ -27,6 +27,9 @@ import {
 } from '../src/utils/seo.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// OUT_DIR lets tests render the site into a throwaway directory; unset means
+// the repository root, which is what `npm run generate` and the build use.
+const outRoot = process.env.OUT_DIR ? resolve(process.env.OUT_DIR) : root;
 const template = await readFile(join(root, 'templates/page.html'), 'utf8');
 
 function page({ route, head, body, scripts }) {
@@ -144,7 +147,7 @@ pages.push({
 });
 
 for (const entry of pages) {
-  const target = join(root, entry.file);
+  const target = join(outRoot, entry.file);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, entry.html, 'utf8');
 }
@@ -186,10 +189,10 @@ const ads = `# ads.txt
 # account exists.
 `;
 
-await mkdir(join(root, 'public'), { recursive: true });
-await writeFile(join(root, 'public/sitemap.xml'), sitemap, 'utf8');
-await writeFile(join(root, 'public/robots.txt'), robots, 'utf8');
-await writeFile(join(root, 'public/ads.txt'), ads, 'utf8');
+await mkdir(join(outRoot, 'public'), { recursive: true });
+await writeFile(join(outRoot, 'public/sitemap.xml'), sitemap, 'utf8');
+await writeFile(join(outRoot, 'public/robots.txt'), robots, 'utf8');
+await writeFile(join(outRoot, 'public/ads.txt'), ads, 'utf8');
 
 console.log(`Generated ${pages.length} pages with base ${BASE}`);
 for (const entry of pages) console.log(`  ${entry.file}`);
