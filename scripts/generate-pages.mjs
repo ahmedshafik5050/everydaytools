@@ -9,7 +9,17 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { SITE, TOOLS } from '../src/data/tools.js';
-import { ABOUT, CONTACT, DISCLAIMER, HOME, NOT_FOUND, PRIVACY, TERMS } from '../src/data/pages.js';
+import {
+  ABOUT,
+  ABOUT_WITH_ANALYTICS,
+  CONTACT,
+  DISCLAIMER,
+  HOME,
+  NOT_FOUND,
+  PRIVACY,
+  PRIVACY_WITHOUT_ANALYTICS,
+  TERMS,
+} from '../src/data/pages.js';
 import { BASE, canonical } from '../src/data/site-paths.js';
 import { renderHeader } from '../src/components/header.js';
 import { renderFooter } from '../src/components/footer.js';
@@ -32,6 +42,99 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outRoot = process.env.OUT_DIR ? resolve(process.env.OUT_DIR) : root;
 const template = await readFile(join(root, 'templates/page.html'), 'utf8');
 
+// Cloudflare Web Analytics: the token identifies the site, not a person, and is
+// public. It is read at build time so the committed HTML stays byte-identical to
+// a token-free generation (the build test compares the two), and so that nothing
+// is emitted on any page until a token is supplied.
+const analyticsToken = process.env.CF_BEACON_TOKEN || '';
+
+// The beacon attribute holds JSON produced by JSON.stringify, placed inside a
+// single-quoted attribute. Two separate steps keep that safe, and neither of them
+// is a rule about the token's format:
+//
+//   1. JSON.stringify escapes the double quote, the backslash and every control
+//      character, so the token cannot end the JSON string or add a second key.
+//   2. The attribute encoding below escapes the ampersand, the apostrophe, the
+//      double quote and the angle brackets, so the value cannot end the attribute
+//      and cannot be read as markup.
+//
+// Only one character can actually end a single-quoted attribute: the apostrophe.
+// The others are encoded because a bare ampersand can start a character reference
+// and change the value a parser hands back, and because a value carrying no markup
+// characters cannot be read as markup even by a parser that mishandles quoting.
+// Encoding is not validation: every string can be encoded, so no token is refused
+// for what it contains.
+const ATTRIBUTE_ENTITIES = { amp: '&', '#39': "'", quot: '"', lt: '<', gt: '>' };
+const ATTRIBUTE_ENTITY = /&(amp|#39|quot|lt|gt);/g;
+
+function encodeAttributeValue(value) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/'/g, '&#39;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function decodeAttributeValue(value) {
+  return value.replace(ATTRIBUTE_ENTITY, (match, name) => ATTRIBUTE_ENTITIES[name]);
+}
+
+// Returns the finished attribute text for the beacon, or null when the value
+// cannot be embedded without being changed or without changing the page. The check
+// is made on the finished text rather than on the token, so it catches a broken
+// encoder as well as a value that cannot be written out unchanged.
+function beaconAttribute() {
+  const json = JSON.stringify({ token: analyticsToken });
+  const encoded = encodeAttributeValue(json);
+  const writtenUnchanged = Buffer.from(encoded, 'utf8').toString('utf8') === encoded;
+  const noRawSyntax = !/['"<>&]/.test(encoded.replace(ATTRIBUTE_ENTITY, ''));
+  const decodesBack = decodeAttributeValue(encoded) === json;
+  return writtenUnchanged && noRawSyntax && decodesBack ? encoded : null;
+}
+
+// Runs before any page is written, so a value that cannot be embedded stops the
+// build with no files touched.
+const beaconData = analyticsToken ? beaconAttribute() : '';
+
+if (analyticsToken && beaconData === null) {
+  throw new Error(
+    'CF_BEACON_TOKEN could not be embedded in a page attribute without changing the value or the ' +
+      'page structure, so nothing was generated. The value is deliberately not printed here. Copy ' +
+      'it again from the Cloudflare dashboard, or leave it unset to build without the beacon.',
+  );
+}
+
+// A value pasted with a leading or trailing whitespace character is embedded exactly
+// as given, so the beacon would send a different value than the dashboard holds and
+// the site would record nothing. The check below tests both ends against the regular
+// expression \s. In JavaScript that matches 25 code points: the ASCII space, tab,
+// line feed, vertical tab, form feed and carriage return; a non-breaking space;
+// U+1680; U+2000 to U+200A; U+2028 and U+2029; U+202F; U+205F; U+3000; and U+FEFF,
+// the byte order mark. It is not every code point Unicode counts as whitespace:
+// U+0085 (next line) is whitespace in Unicode and does not match \s, so a value
+// ending in that character would pass the check unchanged. The 25 that do match are
+// the ones a paste picks up in practice. A match is worth a warning, but it is not a
+// reason to refuse the value or to change it, and the value itself is never printed.
+if (analyticsToken && /^\s|\s$/.test(analyticsToken)) {
+  console.warn(
+    'Warning: CF_BEACON_TOKEN starts or ends with a whitespace character, such as a space, a tab, a ' +
+      'line break or a non-breaking space. The value was embedded exactly as given, so the beacon sends ' +
+      'those characters too and the site may record nothing. The build continues. Check the value ' +
+      'for a stray character picked up when copying it.',
+  );
+}
+
+// The two pages that describe the site are chosen from the same value that decides
+// whether the beacon is added, so a build never claims something it does not do.
+const aboutPage = analyticsToken ? ABOUT_WITH_ANALYTICS : ABOUT;
+const privacyPage = analyticsToken ? PRIVACY : PRIVACY_WITHOUT_ANALYTICS;
+
+function analyticsTag() {
+  if (!analyticsToken) return '';
+  return `\n    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${beaconData}'></script>`;
+}
+
 function page({ route, head, body, scripts }) {
   const currentPath = route;
   return template
@@ -39,7 +142,7 @@ function page({ route, head, body, scripts }) {
     .replace('{{HEADER}}', renderHeader({ currentPath }))
     .replace('{{BODY}}', body)
     .replace('{{FOOTER}}', renderFooter())
-    .replace('{{SCRIPTS}}', scripts);
+    .replace('{{SCRIPTS}}', scripts + analyticsTag());
 }
 
 function scriptTags(modules) {
@@ -105,7 +208,7 @@ for (const tool of TOOLS) {
   });
 }
 
-for (const infoPage of [ABOUT, CONTACT, PRIVACY, TERMS, DISCLAIMER]) {
+for (const infoPage of [aboutPage, CONTACT, privacyPage, TERMS, DISCLAIMER]) {
   pages.push({
     file: `${infoPage.path}/index.html`,
     html: page({
@@ -156,7 +259,7 @@ const siteRoot = SITE.url.replace(/\/+$/, '');
 const routes = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   ...TOOLS.map((tool) => ({ path: `/tools/${tool.slug}/`, priority: '0.8', changefreq: 'monthly' })),
-  ...[ABOUT, CONTACT, PRIVACY, TERMS, DISCLAIMER].map((infoPage) => ({
+  ...[aboutPage, CONTACT, privacyPage, TERMS, DISCLAIMER].map((infoPage) => ({
     path: `/${infoPage.path}/`,
     priority: infoPage === CONTACT ? '0.6' : '0.4',
     changefreq: 'yearly',
