@@ -122,8 +122,19 @@ export const PRIVACY = {
     {
       heading: 'What is stored on your device',
       paragraphs: [
-        'The site saves one preference in your browser local storage: whether you chose the light or dark theme. It contains no personal information and no identifiers, and clearing your browser storage removes it.',
-        'There are no advertising cookies, no analytics scripts, no social media pixels and no third party embeds on any page.',
+        'The site saves one preference in your browser\'s local storage: whether you chose the light or dark theme. It contains no personal information and no identifiers, and clearing your browser storage removes it.',
+        'There are no advertising cookies, no social media pixels and no other third party embeds on any page. The site loads one third party script, the analytics service described below, which sets no cookies and writes nothing to your device.',
+      ],
+    },
+    {
+      heading: 'Analytics',
+      paragraphs: [
+        'The site uses Cloudflare Web Analytics to count visits and to measure how quickly pages load. Cloudflare is a network and hosting company, the service is free, and it is described at <a href="https://www.cloudflare.com/web-analytics/">cloudflare.com/web-analytics</a>.',
+        'The report shows the page path, the site that referred you, your country, the browser, the operating system and the device type, together with page load timing and the Core Web Vitals scores.',
+        'Each page load carries its own identifier, which Cloudflare calls a pageloadId. Cloudflare says it is generated in the browser code for that page load, and that the performance data it carries is ephemeral and relates only to the page you are currently viewing. The beacon stores nothing in your browser.',
+        'Cloudflare also receives your IP address as part of handling the request. Its documentation says the address is discarded at the Cloudflare data centre that handles the request and is not stored in its core databases or logs.',
+        'Cloudflare keeps unsampled beacon data for the last 7 days, then aggregates it down to around 10% of the original volume for long-term storage.',
+        'The script sets no cookies and writes nothing to your device, and the site does not show a cookie banner. Cloudflare processes these measurements as described in its privacy notice, at <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>. If the site ever adds analytics that store something on your device, this page will be updated first.',
       ],
     },
     {
@@ -135,7 +146,7 @@ export const PRIVACY = {
     {
       heading: 'Advertising and third parties',
       paragraphs: [
-        'The site currently shows no advertising and loads no third party scripts. If advertising is added later, this policy will be updated to name the provider, explain the cookies it sets and describe the choices available to you before any advertisement appears.',
+        'The site currently shows no advertising. The only third party script on any page is the analytics service described above. If advertising is added later, this policy will be updated to name the provider, explain the cookies it sets and describe the choices available to you before any advertisement appears.',
         'The site contains no affiliate links at present. If affiliate links are added, they will be disclosed on the page where they appear.',
       ],
     },
@@ -228,4 +239,122 @@ export const DISCLAIMER = {
       ],
     },
   ],
+};
+
+// The site is built in two states: with the Cloudflare beacon and without it. The
+// pages above describe a site with no analytics at all, which is what the committed
+// HTML contains. The variants below carry the wording for a build that includes the
+// beacon, and scripts/generate-pages.mjs picks the version that matches the build,
+// so that no page claims something the build does not do.
+//
+// Each variant is derived from the page objects above by finding the text it
+// replaces. A rename or a reorder in the source would make a lookup miss, and a miss
+// would publish a page that contradicts the build: an about page saying there is no
+// analytics next to a beacon, or a privacy policy describing a script that is not
+// there. Every lookup therefore throws with the section it could not find, and the
+// build stops before writing a page, rather than leaving the base text in place.
+function requireSection(blocks, heading) {
+  const matches = blocks.filter((block) => block.heading === heading);
+  if (matches.length !== 1) {
+    throw new Error(
+      `Page data error: expected one section headed "${heading}", found ${matches.length}. ` +
+        'The analytics variants of these pages cannot be derived from it.',
+    );
+  }
+  return matches[0];
+}
+
+function requireParagraphs(section, minimum) {
+  if (section.paragraphs.length < minimum) {
+    throw new Error(
+      `Page data error: the "${section.heading}" section has ${section.paragraphs.length} ` +
+        `paragraph${section.paragraphs.length === 1 ? '' : 's'}, expected at least ${minimum}. ` +
+        'The analytics variants of these pages cannot be derived from it.',
+    );
+  }
+  return section.paragraphs;
+}
+
+function requireStartsWith(text, prefix, where) {
+  if (!text.startsWith(prefix)) {
+    throw new Error(
+      `Page data error: ${where} no longer starts with "${prefix}". ` +
+        'The analytics variants of these pages cannot be derived from it.',
+    );
+  }
+  return text;
+}
+
+const NO_ANALYTICS_SENTENCE =
+  'There are no advertising cookies, no analytics scripts, no social media pixels and no third party embeds on any page.';
+
+const ANALYTICS_ABOUT_PARAGRAPH =
+  "The site does not use advertising trackers or advertising cookies. It stores your light or dark theme preference in your browser's local storage. The only third party script is the analytics service described in the privacy policy. It measures visits and page performance, but sets no cookies and writes nothing to your device. If advertising is ever added, this page and the privacy policy will be updated first.";
+
+const aboutTrackingSection = requireSection(ABOUT.blocks, 'What the site does not do');
+const aboutTrackingParagraphs = requireParagraphs(aboutTrackingSection, 2);
+requireStartsWith(
+  aboutTrackingParagraphs[1],
+  'It does not track you.',
+  'the second paragraph of "What the site does not do"',
+);
+
+export const ABOUT_WITH_ANALYTICS = {
+  ...ABOUT,
+  blocks: ABOUT.blocks.map((block) =>
+    block === aboutTrackingSection
+      ? { ...block, paragraphs: [aboutTrackingParagraphs[0], ANALYTICS_ABOUT_PARAGRAPH] }
+      : block,
+  ),
+};
+
+const storedSection = requireSection(PRIVACY.blocks, 'What is stored on your device');
+const storedParagraphs = requireParagraphs(storedSection, 2);
+requireStartsWith(
+  storedParagraphs[1],
+  'There are no advertising cookies',
+  'the second paragraph of "What is stored on your device"',
+);
+
+const analyticsSection = requireSection(PRIVACY.blocks, 'Analytics');
+requireStartsWith(
+  analyticsSection.paragraphs[0] ?? '',
+  'The site uses Cloudflare Web Analytics',
+  'the first paragraph of "Analytics"',
+);
+
+const advertisingSection = requireSection(PRIVACY.blocks, 'Advertising and third parties');
+const advertisingParagraphs = requireParagraphs(advertisingSection, 2);
+requireStartsWith(
+  advertisingParagraphs[0],
+  'The site currently shows no advertising',
+  'the first paragraph of "Advertising and third parties"',
+);
+
+export const PRIVACY_WITHOUT_ANALYTICS = {
+  ...PRIVACY,
+  blocks: PRIVACY.blocks.map((block) => {
+    if (block === storedSection) {
+      return { ...block, paragraphs: [storedParagraphs[0], NO_ANALYTICS_SENTENCE] };
+    }
+    if (block === analyticsSection) {
+      return {
+        heading: 'Analytics',
+        paragraphs: [
+          'The site runs no analytics service. No third party script counts visits, records the page you arrived from or measures how long a page takes, and nothing about your visit leaves your browser beyond the request for the page itself.',
+          'The only record of a visit is that request, which the host handles as described under Server logs. If measurement is ever added, this page will be updated before the script goes live.',
+        ],
+      };
+    }
+    if (block === advertisingSection) {
+      return {
+        ...block,
+        paragraphs: [
+          'The site currently shows no advertising. There are no third party scripts on any page. If advertising is added later, this policy will be updated to name the provider, explain the cookies it sets and describe the choices available to you before any advertisement appears.',
+          advertisingParagraphs[1],
+        ],
+      };
+    }
+    return block;
+  }),
 };
