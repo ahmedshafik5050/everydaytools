@@ -40,6 +40,7 @@ jobs:
         env:
           SITE_URL: https://ahmedshafik5050.github.io/everydaytools
           BASE: /everydaytools/
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
         run: npm run build
 
       - name: Setup Pages
