@@ -1,0 +1,4 @@
+{
+  "//": "Hand-stamped sitemap lastmod dates, for a shared change that genuinely matters to the affected URLs, such as adding important navigation links. The shared chrome otherwise moves no date: each page is dated from its own content, derived from the commits that changed it. Add entries with `node scripts/stamp-sitemap-dates.mjs`, which records the reason; a stamp only ever moves a date later than the page's own content date, never earlier.",
+  "stamps": []
+}

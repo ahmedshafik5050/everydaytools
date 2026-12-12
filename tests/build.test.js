@@ -7,15 +7,17 @@
  * Nothing here writes into the repository: the generator writes only under
  * OUT_DIR, and this test never runs vite build, so dist/ is untouched.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { TOOLS } from '../src/data/tools.js';
+import { SITE, TOOLS } from '../src/data/tools.js';
 import { HOME } from '../src/data/pages.js';
 import { TRUST_LINE } from '../src/components/trust-line.js';
+import { contentSources } from '../src/data/page-content.js';
+import { applyStamp, deriveSitemapDates, loadStamps, localToday, resolveDate } from '../scripts/sitemap-dates.mjs';
 
 const root = join(import.meta.dirname, '..');
 const INFO_PAGES = ['about', 'contact', 'privacy-policy', 'terms-of-use', 'disclaimer'];
@@ -95,10 +97,169 @@ for (const config of CONFIGS) {
   });
 }
 
+/**
+ * A sitemap lastmod is a claim about the page, so every entry has to carry the
+ * day that page's own content last changed. These checks read the same history
+ * the generator reads, so a page that moves without its date moving, a date the
+ * shared chrome moved, or one date handed to every URL fails here.
+ */
+describe('the sitemap dates each page from its own content', () => {
+  const outDir = generate({});
+  const xml = readFileSync(join(outDir, 'public/sitemap.xml'), 'utf8');
+  const siteRoot = SITE.url.replace(/\/+$/, '');
+  const entries = [
+    ...xml.matchAll(
+      /<url>\n\s*<loc>([^<]+)<\/loc>\n(?:\s*<lastmod>([^<]+)<\/lastmod>\n)?\s*<changefreq>([^<]+)<\/changefreq>\n\s*<priority>([^<]+)<\/priority>\n\s*<\/url>/g,
+    ),
+  ].map((match) => ({ loc: match[1], lastmod: match[2] ?? null, changefreq: match[3], priority: match[4] }));
+  const pathOf = (loc) => loc.slice(siteRoot.length);
+
+  let derived;
+  beforeAll(async () => {
+    derived = await deriveSitemapDates(entries.map((entry) => pathOf(entry.loc)));
+  });
+
+  it('lists all thirteen pages, each with a lastmod in the right place', () => {
+    expect(entries).toHaveLength(13);
+    for (const entry of entries) {
+      expect(entry.lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(entry.loc.startsWith(`${siteRoot}/`)).toBe(true);
+    }
+  });
+
+  it('gives every page the date its own content last changed', () => {
+    for (const entry of entries) {
+      const routePath = pathOf(entry.loc);
+      expect(entry.lastmod, `${routePath} lastmod`).toBe(derived.dates.get(routePath));
+    }
+  });
+
+  it('does not hand every URL the same date', () => {
+    expect(new Set(entries.map((entry) => entry.lastmod)).size).toBeGreaterThan(1);
+  });
+
+  it('never claims a page changed in the future', () => {
+    const today = localToday();
+    for (const entry of entries) expect(entry.lastmod <= today).toBe(true);
+  });
+
+  it('moved no page for the positioning line, and only the tip page for the tip copy', () => {
+    const lineCommit = execFileSync('git', ['log', '--format=%H %s', '--', 'src/components/trust-line.js'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+      .trim()
+      .split('\n')
+      .find((line) => line.includes('positioning line'));
+    expect(lineCommit, 'the commit that added the positioning line').toBeTruthy();
+
+    const sha = lineCommit.split(' ')[0];
+    const moved = [...derived.changes]
+      .filter(([, points]) => points.some((point) => point.sha === sha))
+      .map(([routePath]) => routePath);
+    expect(moved).toEqual(['/tools/tip-calculator/']);
+  });
+
+  it("keeps the shared chrome out of every page's own content", () => {
+    for (const route of routes) {
+      const sources = contentSources(route.path);
+      expect(sources, route.path).not.toBe(null);
+      for (const source of sources) {
+        expect(source.startsWith('src/components/'), `${route.path} reads ${source}`).toBe(false);
+      }
+    }
+  });
+
+  it('lets a deliberate stamp move a date later, never earlier', () => {
+    const about = derived.dates.get('/about/');
+    expect(applyStamp(about, null)).toBe(about);
+    expect(applyStamp(about, '2026-12-31')).toBe('2026-12-31');
+    expect(applyStamp(about, '2026-01-01')).toBe(about);
+    expect(applyStamp(null, '2026-12-31')).toBe('2026-12-31');
+  });
+
+  it('keeps the stamped-dates file valid and pointed at real pages', () => {
+    const stamps = loadStamps();
+    const paths = routes.map((route) => route.path);
+    for (const routePath of stamps.keys()) expect(paths).toContain(routePath);
+    for (const date of stamps.values()) expect(date <= localToday()).toBe(true);
+  });
+
+  it('dates a page with uncommitted content changes today, not its last commit', () => {
+    expect(resolveDate('2026-12-08', false, '2026-12-12')).toBe('2026-12-08');
+    expect(resolveDate('2026-12-08', true, '2026-12-12')).toBe('2026-12-12');
+    expect(resolveDate('2026-12-12', true, '2026-12-09')).toBe('2026-12-12');
+    expect(resolveDate(null, true, '2026-12-12')).toBe('2026-12-12');
+    expect(resolveDate(null, false, '2026-12-12')).toBe(null);
+  });
+});
+
+/**
+ * A shallow checkout is how CI arrives by default, so the build completes the
+ * history itself rather than demanding a checkout flag. When it cannot, it stops
+ * rather than printing a date the repository cannot support.
+ */
+describe('a shallow checkout', () => {
+  const shallowClone = () => {
+    const work = mkdtempSync(join(tmpdir(), 'everydaytools-shallow-'));
+    const repo = join(work, 'repo');
+    execFileSync('git', ['clone', '--quiet', '--depth', '1', `file://${root}`, repo], { stdio: 'ignore' });
+    // This working tree's code, so the build under test is the one that ships.
+    for (const entry of ['src', 'scripts', 'templates', 'package.json']) {
+      cpSync(join(root, entry), join(repo, entry), { recursive: true });
+    }
+    return { work, repo };
+  };
+
+  it('completes the history itself and dates the pages as the full clone does', async () => {
+    const { work, repo } = shallowClone();
+    const outDir = join(work, 'out');
+    execFileSync(process.execPath, ['scripts/generate-pages.mjs'], {
+      cwd: repo,
+      env: { ...process.env, OUT_DIR: outDir },
+      stdio: 'ignore',
+    });
+
+    expect(execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: repo, encoding: 'utf8' }).trim()).toBe(
+      'false',
+    );
+
+    const full = await deriveSitemapDates(routes.map((route) => route.path));
+    const siteRoot = SITE.url.replace(/\/+$/, '');
+    const xml = readFileSync(join(outDir, 'public/sitemap.xml'), 'utf8');
+    const entries = [...xml.matchAll(/<url>\n\s*<loc>([^<]+)<\/loc>\n\s*<lastmod>([^<]+)<\/lastmod>/g)].map((match) => ({
+      loc: match[1],
+      lastmod: match[2],
+    }));
+
+    expect(entries).toHaveLength(13);
+    for (const entry of entries) {
+      const routePath = entry.loc.slice(siteRoot.length);
+      expect(entry.lastmod, `${routePath} in a shallow checkout`).toBe(full.dates.get(routePath));
+    }
+  });
+
+  it('stops the build when it cannot complete the history, rather than inventing dates', () => {
+    const { work, repo } = shallowClone();
+    execFileSync('git', ['remote', 'set-url', 'origin', `file://${join(work, 'gone')}`], { cwd: repo });
+
+    const outDir = join(work, 'out');
+    const result = spawnSync(process.execPath, ['scripts/generate-pages.mjs'], {
+      cwd: repo,
+      env: { ...process.env, OUT_DIR: outDir },
+      encoding: 'utf8',
+    });
+
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('no usable git history');
+    expect(existsSync(outDir)).toBe(false);
+  });
+});
+
 describe('committed pages match the generator', () => {
   it('regenerating with the defaults reproduces the HTML in the repository', () => {
     const outDir = generate({});
-    for (const route of [...routes, { file: '404.html' }]) {
+    for (const route of [...routes, { file: '404.html' }, { file: 'public/sitemap.xml' }]) {
       expect(readFileSync(join(outDir, route.file), 'utf8')).toBe(readFileSync(join(root, route.file), 'utf8'));
     }
   });

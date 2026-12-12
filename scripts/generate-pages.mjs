@@ -27,6 +27,7 @@ import { renderHomePage } from '../src/pages/home.js';
 import { renderToolPage } from '../src/pages/tool-page.js';
 import { renderStaticPage } from '../src/pages/static-page.js';
 import { renderNotFoundPage } from '../src/pages/not-found.js';
+import { deriveSitemapDates } from './sitemap-dates.mjs';
 import {
   breadcrumbSchema,
   buildHead,
@@ -249,34 +250,47 @@ pages.push({
   }),
 });
 
+const siteRoot = SITE.url.replace(/\/+$/, '');
+const routes = [
+  { path: '/', file: 'index.html', priority: '1.0', changefreq: 'weekly' },
+  ...TOOLS.map((tool) => ({
+    path: `/tools/${tool.slug}/`,
+    file: `tools/${tool.slug}/index.html`,
+    priority: '0.8',
+    changefreq: 'monthly',
+  })),
+  ...[aboutPage, CONTACT, privacyPage, TERMS, DISCLAIMER].map((infoPage) => ({
+    path: `/${infoPage.path}/`,
+    file: `${infoPage.path}/index.html`,
+    priority: infoPage === CONTACT ? '0.6' : '0.4',
+    changefreq: 'yearly',
+  })),
+];
+// The sitemap dates each page from its own content, never from the shared chrome
+// and never from the generated HTML (see scripts/sitemap-dates.mjs). This runs
+// before the first write, so a checkout that cannot support a date stops the
+// build with the repository untouched. A page with no date of its own gets none
+// and the sitemap leaves lastmod off that entry rather than inventing one.
+const { dates } = await deriveSitemapDates(routes.map((route) => route.path));
+for (const route of routes) route.lastmod = dates.get(route.path) ?? null;
+
 for (const entry of pages) {
   const target = join(outRoot, entry.file);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, entry.html, 'utf8');
 }
 
-const siteRoot = SITE.url.replace(/\/+$/, '');
-const routes = [
-  { path: '/', priority: '1.0', changefreq: 'weekly' },
-  ...TOOLS.map((tool) => ({ path: `/tools/${tool.slug}/`, priority: '0.8', changefreq: 'monthly' })),
-  ...[aboutPage, CONTACT, privacyPage, TERMS, DISCLAIMER].map((infoPage) => ({
-    path: `/${infoPage.path}/`,
-    priority: infoPage === CONTACT ? '0.6' : '0.4',
-    changefreq: 'yearly',
-  })),
-];
+
+const sitemapEntry = (route) => {
+  const lines = [`    <loc>${siteRoot}${route.path}</loc>`];
+  if (route.lastmod) lines.push(`    <lastmod>${route.lastmod}</lastmod>`);
+  lines.push(`    <changefreq>${route.changefreq}</changefreq>`, `    <priority>${route.priority}</priority>`);
+  return `  <url>\n${lines.join('\n')}\n  </url>`;
+};
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
-  .map(
-    (route) => `  <url>
-    <loc>${siteRoot}${route.path}</loc>
-    <changefreq>${route.changefreq}</changefreq>
-    <priority>${route.priority}</priority>
-  </url>`,
-  )
-  .join('\n')}
+${routes.map(sitemapEntry).join('\n')}
 </urlset>
 `;
 
