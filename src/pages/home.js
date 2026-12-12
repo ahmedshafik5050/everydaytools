@@ -1,6 +1,7 @@
 import { HOME } from '../data/pages.js';
 import { TOOLS } from '../data/tools.js';
 import { renderToolGrid } from '../components/tool-card.js';
+import { renderTrustLine } from '../components/trust-line.js';
 import { icon } from '../components/icons.js';
 
 export function renderHomePage() {
@@ -35,6 +36,7 @@ export function renderHomePage() {
             </label>
             <p class="search__status" role="status" data-search-status>${HOME.searchStatusAll}</p>
           </div>
+          ${renderTrustLine({ variant: 'hero' })}
         </div>
       </section>
 

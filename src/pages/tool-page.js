@@ -1,6 +1,7 @@
 import { TOOL_BY_SLUG } from '../data/tools.js';
 import { href } from '../data/site-paths.js';
 import { renderBreadcrumb } from '../components/breadcrumb.js';
+import { renderTrustLine } from '../components/trust-line.js';
 
 function renderField(field) {
   const id = `field-${field.id}`;
@@ -9,11 +10,14 @@ function renderField(field) {
   const required = field.optional ? '' : ' required';
 
   if (field.type === 'select') {
+    // Options are either a plain string, used as both value and label, or an
+    // object with a value for the form and a label for the visitor.
     const options = field.options
-      .map(
-        (option) =>
-          `<option value="${option}"${option === field.value ? ' selected' : ''}>${option}</option>`,
-      )
+      .map((option) => {
+        const value = typeof option === 'string' ? option : option.value;
+        const label = typeof option === 'string' ? option : option.label;
+        return `<option value="${value}"${value === field.value ? ' selected' : ''}>${label}</option>`;
+      })
       .join('');
     return `<div class="field-group">
             <label class="field__label" for="${id}">${field.label}</label>
@@ -164,6 +168,7 @@ export function renderToolPage(tool) {
           ])}
           <h1 style="margin-top: var(--space-3); font-size: var(--fs-700); letter-spacing: -0.02em;">${tool.h1}</h1>
           <p class="page-header__lead">${tool.lead}</p>
+          ${renderTrustLine()}
         </div>
 
         <div class="tool-layout">

@@ -353,6 +353,47 @@ await runCase({
   fields: { billAmount: '100', tipPercent: '10', people: '0' },
   expect: (result) => failedWith(result, 'between 1 and 10000'),
 });
+await runCase({
+  slug: 'tip-calculator',
+  name: 'tip before tax on 120 plus 12 at 18% for 3',
+  fields: { billAmount: '120', taxAmount: '12', tipBasis: 'before-tax', tipPercent: '18', people: '3' },
+  expect: (result) =>
+    result.visible && result.headline.trim() === '51.20' && has(result, '21.60') && has(result, '153.60'),
+});
+await runCase({
+  slug: 'tip-calculator',
+  name: 'tip on the bill plus tax, same bill',
+  fields: { billAmount: '120', taxAmount: '12', tipBasis: 'after-tax', tipPercent: '18', people: '3' },
+  expect: (result) =>
+    result.visible && result.headline.trim() === '51.92' && has(result, '23.76') && has(result, '155.76'),
+});
+await runCase({
+  slug: 'tip-calculator',
+  name: 'a tax of zero matches no tax at all',
+  fields: { billAmount: '87.40', taxAmount: '0', tipBasis: 'after-tax', tipPercent: '18', people: '1' },
+  expect: (result) => result.visible && result.headline.trim() === '103.13' && has(result, '15.73'),
+});
+await runCase({
+  slug: 'tip-calculator',
+  name: 'zero bill with tax, tip before tax',
+  fields: { billAmount: '0', taxAmount: '10', tipBasis: 'before-tax', tipPercent: '15', people: '2' },
+  expect: (result) => result.visible && result.headline.trim() === '5.00' && has(result, '0.00'),
+});
+await runCase({
+  slug: 'tip-calculator',
+  name: 'zero bill with tax, tip after tax',
+  fields: { billAmount: '0', taxAmount: '10', tipBasis: 'after-tax', tipPercent: '15', people: '2' },
+  expect: (result) =>
+    result.visible &&
+    result.headline.trim() === '5.00' &&
+    result.rows.some((row) => row.startsWith('Tip (') && row.endsWith(': 0.00')),
+});
+await runCase({
+  slug: 'tip-calculator',
+  name: 'a bill finer than a cent is refused',
+  fields: { billAmount: '1.005', taxAmount: '', tipBasis: 'before-tax', tipPercent: '15', people: '1' },
+  expect: (result) => failedWith(result, 'at most 2 decimal places'),
+});
 
 await runCase({
   slug: 'word-counter',
@@ -395,6 +436,50 @@ await runCase({
   expect: (result) => failedWith(result, 'between 1 and 50'),
 });
 
+// ---------------------------------------------------------------------------
+// 3. Privacy: nothing typed into a calculator leaves the page
+// ---------------------------------------------------------------------------
+{
+  const page = await newPage();
+  const requests = [];
+  page.on('request', (request) => {
+    requests.push({ url: request.url(), body: request.postData() || '' });
+  });
+  await page.goto(`${BASE}tools/tip-calculator/`, { waitUntil: 'networkidle0' });
+
+  // Values distinctive enough that they cannot appear in a hash or a path by
+  // accident, typed into every field the visitor can type into.
+  await fill(page, {
+    billAmount: '987654.32',
+    taxAmount: '13579.24',
+    tipBasis: 'after-tax',
+    tipPercent: '43.21',
+    people: '7',
+  });
+  await new Promise((resolve) => setTimeout(resolve, 800));
+
+  const marks = ['987654', '13579', '43.21'];
+  const leaks = requests.filter((entry) =>
+    marks.some((mark) => entry.url.includes(mark) || entry.body.includes(mark)),
+  );
+  check(
+    'no request carries the numbers typed into the calculator',
+    leaks.length === 0,
+    leaks.map((entry) => entry.url).join(' | '),
+  );
+
+  const foreign = requests.filter((entry) => !entry.url.startsWith(ORIGIN));
+  check(
+    'the calculator page asks no other origin for anything',
+    foreign.length === 0,
+    foreign.map((entry) => entry.url).join(' | '),
+  );
+
+  const shown = await page.evaluate(() => document.querySelector('[data-headline]')?.textContent || '');
+  check('the typed values do reach the result on screen', shown.trim() !== '', shown);
+  await page.close();
+}
+
 // Reset clears the panel.
 {
   const page = await newPage();
@@ -429,7 +514,7 @@ await runCase({
 }
 
 // ---------------------------------------------------------------------------
-// 3. Internal links
+// 4. Internal links
 // ---------------------------------------------------------------------------
 for (const link of Array.from(internalLinks).sort()) {
   const page = await newPage(VIEWPORTS[2]);
@@ -445,7 +530,7 @@ for (const link of Array.from(internalLinks).sort()) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Crawler files
+// 5. Crawler files
 // ---------------------------------------------------------------------------
 {
   const page = await newPage();

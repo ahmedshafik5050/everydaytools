@@ -14,6 +14,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { TOOLS } from '../src/data/tools.js';
+import { HOME } from '../src/data/pages.js';
+import { TRUST_LINE } from '../src/components/trust-line.js';
 
 const root = join(import.meta.dirname, '..');
 const INFO_PAGES = ['about', 'contact', 'privacy-policy', 'terms-of-use', 'disclaimer'];
@@ -99,6 +101,114 @@ describe('committed pages match the generator', () => {
     for (const route of [...routes, { file: '404.html' }]) {
       expect(readFileSync(join(outDir, route.file), 'utf8')).toBe(readFileSync(join(root, route.file), 'utf8'));
     }
+  });
+});
+
+/**
+ * The positioning line is a promise about what ships, so the build checks both
+ * halves of it: the line is on the pages it belongs to, and no generated page
+ * loads an advertising script, which is what makes the first claim true.
+ */
+/**
+ * The head is what a crawler and a social card read, and the FAQ schema is what
+ * a search engine may show instead of the page. Both have to carry the same
+ * words as the page itself, so the copy cannot drift away from the markup.
+ */
+const escapeAttr = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const decodeEntities = (text) =>
+  text
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+
+function jsonLdBlocks(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/g)].map((match) =>
+    JSON.parse(match[1]),
+  );
+}
+
+function visibleFaq(html) {
+  return {
+    questions: [...html.matchAll(/<h3 class="faq__q">([\s\S]*?)<\/h3>/g)].map((match) => decodeEntities(match[1]).trim()),
+    answers: [...html.matchAll(/<p class="faq__a">([\s\S]*?)<\/p>/g)].map((match) => decodeEntities(match[1]).trim()),
+  };
+}
+
+describe('the structured data repeats what the page shows', () => {
+  const outDir = generate({});
+  const faqPages = [
+    { file: 'index.html', items: HOME.faq.items },
+    ...TOOLS.map((tool) => ({ file: `tools/${tool.slug}/index.html`, items: tool.faqs })),
+  ];
+
+  for (const page of faqPages) {
+    it(`${page.file} FAQPage carries the visible questions and answers word for word`, () => {
+      const html = readFileSync(join(outDir, page.file), 'utf8');
+      const faq = jsonLdBlocks(html).find((entry) => entry['@type'] === 'FAQPage');
+      const visible = visibleFaq(html);
+
+      expect(faq).toBeTruthy();
+      expect(visible.questions).toEqual(page.items.map((item) => item.q));
+      expect(visible.answers).toEqual(page.items.map((item) => item.a));
+      expect(faq.mainEntity.map((entry) => entry.name)).toEqual(visible.questions);
+      expect(faq.mainEntity.map((entry) => entry.acceptedAnswer.text)).toEqual(visible.answers);
+    });
+  }
+});
+
+describe('the title and description reach every place that reads them', () => {
+  const outDir = generate({});
+
+  for (const tool of TOOLS) {
+    it(`${tool.slug} carries its own title and description in the head, Open Graph and Twitter card`, () => {
+      const html = readFileSync(join(outDir, `tools/${tool.slug}/index.html`), 'utf8');
+      const title = escapeAttr(tool.title);
+      const description = escapeAttr(tool.metaDescription);
+
+      expect(html).toContain(`<title>${title}</title>`);
+      expect(html).toContain(`<meta name="description" content="${description}">`);
+      expect(html).toContain(`<meta property="og:title" content="${title}">`);
+      expect(html).toContain(`<meta property="og:description" content="${description}">`);
+      expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+      expect(html).toContain(`<meta name="twitter:title" content="${title}">`);
+      expect(html).toContain(`<meta name="twitter:description" content="${description}">`);
+
+      const app = jsonLdBlocks(html).find((entry) => entry['@type'] === 'WebApplication');
+      expect(app.name).toBe(tool.name);
+      expect(app.description).toBe(tool.metaDescription);
+    });
+  }
+});
+
+describe('the positioning line', () => {
+  const outDir = generate({});
+  const linePages = ['index.html', ...TOOLS.map((tool) => `tools/${tool.slug}/index.html`)];
+  const allPages = [...routes.map((route) => route.file), '404.html'];
+
+  it('appears once on the home page and once on every tool page', () => {
+    for (const file of linePages) {
+      const html = readFileSync(join(outDir, file), 'utf8');
+      expect(html.split(TRUST_LINE).length - 1).toBe(1);
+    }
+  });
+
+  it('claims nothing about advertising, so no page may load an advertising script', () => {
+    for (const file of allPages) {
+      const html = readFileSync(join(outDir, file), 'utf8');
+      expect(html).not.toMatch(/googlesyndication|adsbygoogle|doubleclick|adservice\.google/i);
+    }
+  });
+
+  it('makes no superlative and no comparison with another site', () => {
+    expect(TRUST_LINE).not.toMatch(/fastest|faster|quickest|lightest|beats|better than|compared|than any/i);
   });
 });
 

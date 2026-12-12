@@ -3,24 +3,46 @@ export const tipTool = {
   slug: 'tip-calculator',
   name: 'Tip Calculator',
   navName: 'Tip',
-  title: 'Tip Calculator: Tip, Total and Split per Person',
+  title: 'Tip Calculator: Before or After Tax, Tip and Split',
   metaDescription:
-    'Work out the tip, the total and what each person pays from a bill, a percentage and a headcount. Includes the pre-tax versus post-tax difference.',
+    'Work out the tip on the bill before or after tax, the total and each person\'s share. Enter the tax once and compare both bases side by side.',
   h1: 'Tip Calculator',
-  lead: 'Get the tip, the total and a fair share for everyone at the table.',
+  lead: 'Tip before or after tax, the total, and a fair share for everyone at the table.',
   icon: 'receipt',
-  keywords: 'tip, gratuity, restaurant, bill, split, share, service',
-  calculatorHeading: 'Work out a tip and split it',
+  keywords: 'tip, gratuity, restaurant, bill, tax, split, share, service',
+  calculatorHeading: 'Work out a tip before or after tax',
   fields: [
     {
       id: 'billAmount',
-      label: 'Bill amount',
+      label: 'Bill before tax',
       type: 'number',
       placeholder: '100',
       step: 'any',
       min: '0',
       inputmode: 'decimal',
-      help: 'The bill before the tip.',
+      help: 'The food and drink, without the tax and without the tip, to the cent.',
+    },
+    {
+      id: 'taxAmount',
+      label: 'Tax (optional)',
+      type: 'number',
+      placeholder: '10',
+      step: 'any',
+      min: '0',
+      inputmode: 'decimal',
+      optional: true,
+      help: 'The tax line from the receipt, to the cent. Leave it empty when the bill has no tax.',
+    },
+    {
+      id: 'tipBasis',
+      label: 'Tip on',
+      type: 'select',
+      value: 'before-tax',
+      options: [
+        { value: 'before-tax', label: 'Bill before tax' },
+        { value: 'after-tax', label: 'Bill plus tax' },
+      ],
+      help: 'Whether the percentage applies to the bill alone or to the bill plus tax.',
     },
     {
       id: 'tipPercent',
@@ -50,14 +72,22 @@ export const tipTool = {
   resultTitle: 'Per person',
   headlineKey: 'perPerson',
   explanation: [
-    'The arithmetic of a tip is short: a percentage of the bill, added on, then divided by the number of people paying. The social part is longer. Whether the percentage applies to the bill before or after tax, whether a service charge is already included, and who is paying for whom all change the answer, and the panel gives you four figures so the table can settle it without arguing about a calculator.',
-    'The difference between pre-tax and post-tax tipping is real money on a large bill. If tax is 10% and you tip 18% on the taxed total instead of the food, you tip 18% of 132 rather than 18% of 120, which is 2.16 more on that bill. Neither approach is wrong, but the table should agree on which one it is using before the card comes out.',
-    'Splitting by head is the easy case and the fairest one only when people ordered roughly the same. When one person had the steak and another had soup, most groups split the food by what each person ordered and the tip evenly. The per-person tip figure is there for exactly that: add each person\'s own food to their share of the tip.',
+    'The arithmetic of a tip is short: a percentage of a bill, added on, then divided by the number of people paying. The social part is longer, because a percentage only means something once the table agrees what it applies to. This calculator takes the bill before tax, the tax line from the receipt and a choice between tipping on the bill alone or on the bill plus tax, then shows the tax, the tip, the total and each person\'s share. Change any field or the choice and the figures change with it.',
+    'The gap between the two bases is real money on a large bill. A meal that costs 120 before tax, with tax of 12, comes to 132. An 18% tip on the food is 21.60, and the same 18% on the taxed total is 23.76, so the choice costs 2.16 for identical service. On a table of 400 the same slip is more than 7. Neither approach is wrong, but the table should agree on which one it is using before the card comes out.',
+    'Splitting by head is the easy case and the fairest one only when people ordered roughly the same. When one person had the steak and another had soup, most groups split the food by what each person ordered and the tip evenly. The per-person tip figure is there for exactly that: add each person\'s own food to their share of the tip. Money is rounded to the cent, and when the total does not divide evenly the panel says how many people pay the extra cent, so the shares add up to the total instead of a cent short.',
   ],
   howTo: [
     {
       title: 'Enter the bill',
-      text: 'Type the amount before the tip. Decide first whether that figure includes tax or not, and stay consistent with the percentage you choose.',
+      text: 'Type the amount before tax and before the tip, the way the receipt lists the food and drink. Amounts go to the cent and up to 1,000,000: a figure with three decimal places, such as 1.005, is refused rather than quietly rounded.',
+    },
+    {
+      title: 'Add the tax',
+      text: 'Copy the tax line from the receipt. Leave the field empty when the bill carries no tax, and the two tip bases give the same answer.',
+    },
+    {
+      title: 'Choose the tip base',
+      text: 'Pick whether the percentage applies to the bill alone or to the bill plus tax. The figures update as soon as the choice changes.',
     },
     {
       title: 'Set the tip percentage',
@@ -68,56 +98,66 @@ export const tipTool = {
       text: 'Use the number splitting the bill, which is not always the number at the table. Whole numbers only, from 1 to 10,000.',
     },
     {
-      title: 'Read the four figures',
-      text: 'The tip, the total, each person\'s share of the total and each person\'s share of the tip. Round up to a convenient note or coin if that is the local habit.',
+      title: 'Read the figures',
+      text: 'The tax, the tip, the total and each person\'s share. When the total does not divide evenly, the note under the result says who pays the extra cent, so round up to a convenient note or coin from there.',
     },
   ],
   formulas: [
-    { label: 'Tip', text: 'tip = bill × tip percentage ÷ 100' },
-    { label: 'Total', text: 'total = bill + tip' },
-    { label: 'Per person', text: 'per person = total ÷ number of people' },
+    { label: 'Tip base', text: 'tip base = bill, or bill + tax when you tip after tax' },
+    { label: 'Tip', text: 'tip = tip base × tip percentage ÷ 100, rounded to the cent' },
+    { label: 'Total', text: 'total = bill + tax + tip' },
+    { label: 'Per person', text: 'per person = total ÷ number of people, to the cent' },
     { label: 'Tip share per person', text: 'tip per person = tip ÷ number of people' },
   ],
   variables: [
-    { symbol: 'bill', meaning: 'the amount before the tip, either with or without tax depending on the local habit, as long as you say which' },
-    { symbol: 'tip percentage', meaning: 'the rate the table agrees on, applied to the bill' },
+    { symbol: 'bill', meaning: 'the amount before tax and before the tip, as the receipt lists the food and drink' },
+    { symbol: 'tax', meaning: 'the tax line from the receipt, which is zero when the bill has none' },
+    { symbol: 'tip percentage', meaning: 'the rate the table agrees on, applied to whichever base you chose' },
     { symbol: 'people', meaning: 'how many people are paying, which can be fewer than the number seated' },
-    { symbol: 'per person', meaning: 'each payer\'s share of the bill plus the tip, before any rounding up' },
+    { symbol: 'per person', meaning: 'each payer\'s share of the bill, the tax and the tip, counted to the cent' },
   ],
   examples: [
     {
       title: 'A simple split between two',
       lines: [
         'A bill of 100 with a 10% tip, split two ways.',
-        'The tip is 10, so the total is 110 and each person pays 55, of which 5 is their share of the tip.',
+        'The tip is 10.00, so the total is 110.00 and each person pays 55.00, of which 5.00 is their share of the tip.',
         'Rounded up to a round note, most people would leave 60 each, which is a 20% tip rather than 10%.',
+      ],
+    },
+    {
+      title: 'The case that surprises people: tipping on the taxed total',
+      lines: [
+        'A meal costs 120 before tax and the tax is 12, so the receipt shows 132.',
+        'With the tip on the bill before tax, 18% of 120 is 21.60 and the total is 153.60.',
+        'With the tip on the bill plus tax, 18% of 132 is 23.76 and the total is 155.76, which is 2.16 more for the same meal. On a bill of 400 the same slip is 7.20.',
+      ],
+    },
+    {
+      title: 'A bill whose shares do not divide evenly',
+      lines: [
+        'A bill of 100 with a 15% tip, split three ways.',
+        'The tip is 15.00 and the total is 115.00. Divided by three, that is 38.33 each with one cent left over, so one person pays 38.34 and the other two pay 38.33.',
+        'Three payments of 38.33 would come to 114.99, which is the cent this calculator puts back on the table.',
       ],
     },
     {
       title: 'An awkward bill, three ways',
       lines: [
         'A bill of 87.40 with an 18% tip, split three ways.',
-        'The tip is 15.732 and the total is 103.132, so each person owes 34.377333 before rounding.',
-        'That is 34.38 each to the cent, or 35 each if the table rounds up, which adds 1.868 to the tip in total.',
-      ],
-    },
-    {
-      title: 'The case that surprises people: tipping on the taxed total',
-      lines: [
-        'A meal costs 120 before tax, tax is 10%, so the receipt shows 132.',
-        'An 18% tip on the pre-tax food is 21.60. An 18% tip on the taxed total is 23.76.',
-        'The difference is 2.16 for the same percentage, which is exactly 18% of the 12 of tax. On a bill of 400 the same slip costs over 7.',
+        'The tip is 15.73, so the total is 103.13 and the shares are two at 34.38 and one at 34.37.',
+        'Rounded up to 35 each, the table leaves 1.87 more than the exact tip, which is worth knowing before the card goes down.',
       ],
     },
   ],
   faqs: [
     {
       q: 'Should I tip on the bill before or after tax?',
-      a: 'Conventions differ by country and even by city, so there is no universal answer. Tipping on the pre-tax amount is common where sales tax is high, because the tax is not service. The important thing is that everyone at the table uses the same base, since 18% of a taxed total is meaningfully more than 18% of the food.',
+      a: 'Conventions differ by country and even by city, so there is no universal answer. Tipping on the pre-tax amount is common where sales tax is high, because the tax is not service. The important thing is that everyone at the table uses the same base, since 18% of a taxed total is meaningfully more than 18% of the food. Enter the same bill and tax twice, once for each base, and the difference is on the screen.',
     },
     {
       q: 'What if the bill already includes a service charge?',
-      a: 'Enter the bill without the service charge, then decide whether to add anything on top. Charging a percentage on a total that already contains a service charge means paying a tip on a tip. For groups of six or more this is the most common way people overpay without noticing.',
+      a: 'Enter the bill without the service charge, then decide whether to add anything on top. Charging a percentage on a total that already contains a service charge means paying a tip on a tip. On a large table the extra is easy to miss.',
     },
     {
       q: 'How do I handle a bill where people ordered very differently?',
@@ -125,7 +165,7 @@ export const tipTool = {
     },
     {
       q: 'How much should I round the per-person amount?',
-      a: 'Round to the smallest note or coin that is easy to leave. On a card payment the exact figure is fine, and on cash most people round up. The calculator shows six decimals so you can see what the rounding costs before choosing, rather than discovering it afterwards.',
+      a: 'Round to the smallest note or coin that is easy to leave. On a card payment the exact figure is fine, and on cash most people round up. The panel already splits the total to the cent and tells you how many people pay one cent more, so the shares add up to the total rather than a cent short. Amounts finer than a cent are refused with a message instead of being rounded behind your back, so what you typed is what the figures are built from.',
     },
     {
       q: 'Can the tip percentage be 0, or more than 100?',
